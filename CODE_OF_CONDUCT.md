@@ -28,8 +28,9 @@ Inakzeptables Verhalten umfasst:
 ### Meldung und Durchsetzung
 
 Wenn Sie problematisches Verhalten beobachten, melden Sie es bitte über die im
-Repository vorgesehenen GitHub-Kanäle oder per E-Mail an
-**security@ellmos.ai** bzw. **security@open-bricks.org**. Sensible Meldungen sollen
+Repository vorgesehenen GitHub-Kanäle oder über eine
+[detailfreie Kontaktanfrage](https://github.com/open201miles/n8n-manager-mcp/issues/new?title=Conduct%20contact%20request) (Issue ohne Details; ein Maintainer
+vereinbart dann einen vertraulichen Kanal). Sensible Meldungen sollen
 nicht in öffentlichen Issues gepostet werden.
 
 Alle Beschwerden werden geprüft und angemessen bearbeitet.
@@ -63,8 +64,9 @@ Unacceptable behavior includes:
 ### Reporting and Enforcement
 
 If you observe abusive behavior, please report it via the repository's GitHub
-channels or by contacting **security@ellmos.ai** / **security@open-bricks.org**.
-Sensitive reports should not be posted in public issues.
+channels or by opening a
+[detail-free contact request](https://github.com/open201miles/n8n-manager-mcp/issues/new?title=Conduct%20contact%20request) (issue without details; a maintainer
+will then arrange a private channel). Sensitive reports should not be posted in public issues.
 
 All complaints will be reviewed and handled appropriately.
 

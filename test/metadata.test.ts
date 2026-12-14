@@ -121,10 +121,12 @@ describe("metadata and manifest parity", () => {
     expect(secContent).toContain("30 Tagen");
     expect(secContent).toContain("30 days");
     expect(secContent).toContain("Remediation SLA");
-    expect(secContent).toContain("security@open-bricks.org");
-    expect(secContent).toContain("security@ellmos.ai");
-    expect(secContent).toContain("support@lukasgeiger.com");
-    expect(secContent).toContain("lukas@open-bricks.org");
+    expect(secContent).toContain("security/advisories/new");
+    // Fallback stays usable while private vulnerability reporting is disabled (EN + DE).
+    expect(secContent.split("title=Security%20contact%20request").length - 1).toBe(2);
+    for (const dead of ["security@open-bricks.org", "security@ellmos.ai", "support@lukasgeiger.com", "lukas@open-bricks.org"]) {
+      expect(secContent).not.toContain(dead);
+    }
     expect(secContent).toContain("Local MCP Transport");
     expect(secContent).toContain("Lokaler MCP-Transport");
     expect(secContent).toContain("N8N_MANAGER_READ_ONLY=1");
@@ -591,8 +593,10 @@ describe("metadata and manifest parity", () => {
     expect(contrib).toContain("C:\\_Local_DEV\\repos\\n8n-manager-mcp");
     expect(contrib).toContain("T-20260920-167562623");
     expect(contrib).toContain("48-hour initial response");
-    expect(contrib).toContain("security@ellmos.ai");
-    expect(contrib).toContain("security@open-bricks.org");
+    expect(contrib).toContain("security/advisories/new");
+    for (const dead of ["security@ellmos.ai", "security@open-bricks.org", "support@lukasgeiger.com"]) {
+      expect(contrib).not.toContain(dead);
+    }
     expect(contrib).toContain("MIT License");
   });
 
@@ -647,7 +651,9 @@ describe("metadata and manifest parity", () => {
     expect(coc).toContain("## Deutsch");
     expect(coc).toContain("## English");
     expect(coc).toContain("Contributor Covenant v2.1");
-    expect(coc).toContain("security@ellmos.ai");
+    expect(coc.split("title=Conduct%20contact%20request").length - 1).toBe(2);
+    expect(coc).not.toContain("security@ellmos.ai");
+    expect(coc).not.toContain("security@open-bricks.org");
   });
 
   it("verifies llm.txt compatibility pointer to llms.txt and SKILL.md", () => {

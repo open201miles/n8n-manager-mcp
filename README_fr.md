@@ -643,7 +643,7 @@ Les contributions sont les bienvenues ! Consultez [CONTRIBUTING.md](CONTRIBUTING
 - **Domaines d’implémentation (`INV-LOCAL-01` à `INV-SLA-10`)** : transport stdio, mode lecture seule, sauvegardes et journal d’audit configurables, validation et politique de sécurité publiée ; voir ci-dessus la portée et les limites documentées.
 - **Privilèges du processus :** le processus hérite des privilèges de son lanceur et ne demande pas d’élévation.
 - **Processus Plan D :** développement exclusivement sur les clones locaux canoniques et la branche GitHub `origin/main`.
-- **Politique de sécurité publiée :** les engagements de réponse, de triage et de correction figurent dans `SECURITY.md` ; les contacts pour la divulgation coordonnée incluent `security@ellmos.ai` et `security@open-bricks.org`.
+- **Politique de sécurité publiée :** les engagements de réponse, de triage et de correction figurent dans `SECURITY.md` ; les contacts pour la divulgation coordonnée incluent GitHub Private Vulnerability Reporting.
 
 ## Projets associés
 
@@ -791,9 +791,6 @@ Comme indiqué dans [SECURITY.md](SECURITY.md), la politique de sécurité publi
 - **Engagement de réponse initiale :** la politique publiée prévoit une première réponse sous **48 heures** (`INV-SLA-10`).
 - **Engagement de triage :** la politique publiée prévoit l’évaluation de la vulnérabilité sous **5 jours ouvrés**.
 - **Engagement de correction :** la politique publiée prévoit une correction de sécurité coordonnée dans les **30 jours calendaires suivant la confirmation** d’une vulnérabilité signalée.
-- **Coordonnées directes :**
-  - `security@open-bricks.org`
-  - `security@ellmos.ai`
-  - `lukas@open-bricks.org`
+- **GitHub Private Vulnerability Reporting / SECURITY.md:** no monitored mailbox; see `SECURITY.md` (GitHub Private Vulnerability Reporting, detail-free fallback).
 
 Il s’agit d’engagements de politique ; ce document ne rapporte pas de performances de réponse mesurées.

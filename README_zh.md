@@ -642,7 +642,7 @@ npm run smoke         # Manual stdio MCP smoke test (requires npm run build firs
 - **实现范围（`INV-LOCAL-01` 至 `INV-SLA-10`）**：stdio 传输、只读模式、可配置备份与审计日志、验证以及已发布的安全政策；范围和限制见上文。
 - **进程权限：**进程继承启动它的程序所具有的权限，不会请求提权。
 - **Plan D 工作流：**开发严格基于规范的本地克隆和 GitHub `origin/main`。
-- **已发布的安全政策：**响应、初步评估和修复承诺列于 `SECURITY.md`；协调披露联系人包括 `security@ellmos.ai` 和 `security@open-bricks.org`。
+- **已发布的安全政策：**响应、初步评估和修复承诺列于 `SECURITY.md`；协调披露联系人包括 GitHub Private Vulnerability Reporting。
 
 ## 相关项目
 
@@ -790,9 +790,6 @@ MIT
 - **初始响应承诺：**已发布的政策规定在 **48 小时**内作出初步响应（`INV-SLA-10`）。
 - **初步评估承诺：**已发布的政策规定在 **5 个工作日**内评估漏洞。
 - **修复承诺：**已发布的政策规定，在确认所报告的漏洞后 **30 个日历日**内协调完成安全修复。
-- **直接联系地址：**
-  - `security@open-bricks.org`
-  - `security@ellmos.ai`
-  - `lukas@open-bricks.org`
+- **GitHub Private Vulnerability Reporting / SECURITY.md:** no monitored mailbox; see `SECURITY.md` (GitHub Private Vulnerability Reporting, detail-free fallback).
 
 以上均为政策承诺；本文不报告实际测得的响应表现。

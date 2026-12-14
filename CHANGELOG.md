@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Security Contact Fallback (2026-12-14)
+- **Undeliverable contact addresses removed:** `SECURITY.md` (EN/DE), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `THIRD_PARTY_LICENSES.txt` and all 11 `README*.md` no longer name the retired security and maintainer mailboxes. Reports go through GitHub Private Vulnerability Reporting; while that form is not enabled, a detail-free "Security contact request" issue is the fallback. The remediation target is best-effort, not a contractual SLA. Contract tests assert the new wording. Older changelog entries stay historical.
+
 ### Path A Technical Hygiene, Mermaid Syntax, Manifest Parity & CI Hardening (2026-11-15)
 - **Untrack private marketing log (`T-20260926-455218633`):** Remove `MARKETING-LOG.txt` from Git tracking, npm package `files`, `llms.txt`, and public README links; ignore `*MARKETING-LOG.txt` and role-lock patterns (`LOCK.orchestrator.*`, `LOCK.operator.*`, `LOCK.worker.*`, `LOCK.thinker.*`, `LOCK.reviewer.*`) plus `.mypy_cache/` in `.gitignore`.
 - **Mermaid `sequenceDiagram` repair:** Replace semicolons inside `sequenceDiagram` message texts across all 11 localized `README*.md` files so GitHub Mermaid rendering passes with 0 syntax errors.

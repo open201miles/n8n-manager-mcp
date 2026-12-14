@@ -48,10 +48,7 @@ The reference IDs below group current source behavior and published policy for c
 
 ### 4. Security & Incident Reporting
 
-For security disclosures, please refer to our [Security Policy](SECURITY.md). Do not file public issues for vulnerabilities. Email:
-- Primary: `security@ellmos.ai`
-- Umbrella: `security@open-bricks.org`
-- Maintainer: `support@lukasgeiger.com`
+For security disclosures, please refer to our [Security Policy](SECURITY.md). Do not file public issues for vulnerabilities. Use [GitHub Private Vulnerability Reporting](https://github.com/open201miles/n8n-manager-mcp/security/advisories/new); if that form is unavailable, follow the detail-free fallback described in `SECURITY.md`. There is no monitored security mailbox.
 
 ---
 
@@ -97,7 +94,4 @@ Die folgenden Referenz-IDs ordnen aktuelles Quellverhalten und veröffentlichte 
 
 ### 4. Sicherheit & Meldewege
 
-Sicherheitsrelevante Schwachstellen bitte vertraulich per E-Mail melden (siehe [SECURITY.md](SECURITY.md)):
-- Primär: `security@ellmos.ai`
-- Dachorganisation: `security@open-bricks.org`
-- Betreuer: `support@lukasgeiger.com`
+Sicherheitsrelevante Schwachstellen bitte vertraulich über [GitHub Private Vulnerability Reporting](https://github.com/open201miles/n8n-manager-mcp/security/advisories/new) melden (siehe [SECURITY.md](SECURITY.md)); ist das Formular nicht verfügbar, gilt der dort beschriebene detailfreie Ausweichweg. Es gibt kein überwachtes Sicherheitspostfach.

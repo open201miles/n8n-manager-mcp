@@ -647,7 +647,7 @@ Contribuições são bem-vindas! Consulte [CONTRIBUTING.md](CONTRIBUTING.md) e n
 - **Áreas de implementação (`INV-LOCAL-01` a `INV-SLA-10`)**: transporte stdio, modo somente leitura, backups e registro de auditoria configuráveis, validação e política de segurança publicada; consulte acima o escopo e os limites documentados.
 - **Privilégios do processo:** o processo herda os privilégios de quem o inicia e não solicita elevação.
 - **Fluxo Plan D:** o desenvolvimento ocorre estritamente em clones locais canônicos e com base no `origin/main` do GitHub.
-- **Política de segurança publicada:** os compromissos de resposta, triagem e correção estão em `SECURITY.md`; os contatos para divulgação coordenada incluem `security@ellmos.ai` e `security@open-bricks.org`.
+- **Política de segurança publicada:** os compromissos de resposta, triagem e correção estão em `SECURITY.md`; os contatos para divulgação coordenada incluem GitHub Private Vulnerability Reporting.
 
 ## Projetos relacionados
 
@@ -795,9 +795,6 @@ Conforme indicado em [SECURITY.md](SECURITY.md), a política de segurança publi
 - **Compromisso de resposta inicial:** a política publicada define uma resposta inicial em até **48 horas** (`INV-SLA-10`).
 - **Compromisso de triagem:** a política publicada define a avaliação da vulnerabilidade em até **5 dias úteis**.
 - **Compromisso de correção:** a política publicada define a correção coordenada da vulnerabilidade em até **30 dias corridos após a confirmação** da vulnerabilidade relatada.
-- **Contatos diretos:**
-  - `security@open-bricks.org`
-  - `security@ellmos.ai`
-  - `lukas@open-bricks.org`
+- **GitHub Private Vulnerability Reporting / SECURITY.md:** no monitored mailbox; see `SECURITY.md` (GitHub Private Vulnerability Reporting, detail-free fallback).
 
 Estes são compromissos de política; este documento não informa o desempenho de resposta medido.
