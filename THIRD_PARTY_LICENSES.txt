@@ -323,4 +323,4 @@ In accordance with SECURITY.md and INV-SLA-10:
 - Initial Response SLA: guaranteed within 48 hours
 - Triage Commitment: vulnerability assessment within 5 business days
 - Remediation SLA: coordinated security patches within 30 calendar days
-- Contact: security@open-bricks.org, security@ellmos.ai, lukas@open-bricks.org
+- Contact: GitHub Private Vulnerability Reporting (detail-free fallback in SECURITY.md; no monitored mailbox)

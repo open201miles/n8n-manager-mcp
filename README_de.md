@@ -656,7 +656,7 @@ Beiträge sind herzlich willkommen! Bitte beachte die Richtlinien in [CONTRIBUTI
 - **Implementierungsbereiche (`INV-LOCAL-01` bis `INV-SLA-10`)**: stdio-Transport, Read-Only-Modus, konfigurierbare Backups und Audit-Logs, Validierung und veröffentlichte Sicherheitsrichtlinie; Grenzen siehe oben.
 - **Prozessrechte:** Der Prozess erbt die Rechte seines Startprozesses und fordert keine Erhöhung an.
 - **Plan D Workflow**: Entwicklung ausschließlich im kanonischen lokalen Klon (`C:\_Local_DEV\repos\n8n-manager-mcp`) und GitHub `origin/main`.
-- **Veröffentlichte Sicherheitsrichtlinie:** Reaktions-, Triage- und Behebungszusagen stehen in `SECURITY.md`; Meldewege sind `security@ellmos.ai` und `security@open-bricks.org`.
+- **Veröffentlichte Sicherheitsrichtlinie:** Reaktions-, Triage- und Behebungszusagen stehen in `SECURITY.md`; Meldeweg ist GitHub Private Vulnerability Reporting (detailfreier Ausweichweg in `SECURITY.md`; kein überwachtes Postfach).
 
 ---
 
@@ -807,9 +807,6 @@ Gemäß der veröffentlichten Sicherheitsrichtlinie in [SECURITY.md](SECURITY.md
 - **Erstreaktions-Zusage:** Die veröffentlichte Richtlinie setzt eine erste Reaktion innerhalb von **48 Stunden** (`INV-SLA-10`).
 - **Triage-Zusage:** Die veröffentlichte Richtlinie setzt eine Schwachstellenbewertung innerhalb von **5 Werktagen**.
 - **Behebungs-Zusage:** Die veröffentlichte Richtlinie setzt eine koordinierte Behebung innerhalb von **30 Kalendertagen nach Bestätigung** einer gemeldeten Schwachstelle.
-- **Direkte Kontaktstellen:**
-  - `security@open-bricks.org`
-  - `security@ellmos.ai`
-  - `lukas@open-bricks.org`
+- **Direkte Kontaktstellen:** keine per E-Mail (kein überwachtes Postfach); GitHub Private Vulnerability Reporting oder den detailfreien Ausweichweg aus `SECURITY.md` nutzen.
 
 Dies sind Richtlinienzusagen; dieses Dokument enthält keine Messwerte zur tatsächlich erreichten Reaktionsleistung.

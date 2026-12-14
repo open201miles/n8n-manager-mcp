@@ -655,7 +655,7 @@ Contributions are welcome! Please review [CONTRIBUTING.md](CONTRIBUTING.md) and 
 - **Implementation areas (`INV-LOCAL-01` to `INV-SLA-10`)**: stdio transport, read-only mode, configurable backups and audit logging, validation, and the published security policy; see the documented scope and limits above.
 - **Process privileges:** the process inherits the privileges of its launcher and does not request elevation.
 - **Plan D Workflow**: Development strictly against canonical local clones and GitHub `origin/main`.
-- **Published security policy:** Response, triage, and remediation commitments are listed in `SECURITY.md`; coordinated disclosure contacts include `security@ellmos.ai` and `security@open-bricks.org`.
+- **Published security policy:** Response, triage, and remediation commitments are listed in `SECURITY.md`; reports go through GitHub Private Vulnerability Reporting (detail-free fallback in `SECURITY.md`; no monitored mailbox).
 
 ## Related
 
@@ -803,9 +803,6 @@ As stated in [SECURITY.md](SECURITY.md), the published security policy makes the
 - **Initial Response Commitment:** The published policy sets an initial response within **48 hours** (`INV-SLA-10`).
 - **Triage Commitment:** The published policy sets vulnerability assessment within **5 business days**.
 - **Remediation Commitment:** The published policy sets coordinated security remediation within **30 calendar days after confirmation** of a reported vulnerability.
-- **Direct Contact Endpoints:**
-  - `security@open-bricks.org`
-  - `security@ellmos.ai`
-  - `lukas@open-bricks.org`
+- **Direct Contact Endpoints:** none by e-mail (no monitored mailbox); use GitHub Private Vulnerability Reporting or the detail-free fallback in `SECURITY.md`.
 
 These are policy commitments; this document does not report measured response performance.

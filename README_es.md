@@ -632,7 +632,7 @@ El registro documentado de verificación cubre Windows localmente y Ubuntu Linux
 - **Áreas de implementación (`INV-LOCAL-01` a `INV-SLA-10`):** transporte stdio, modo de solo lectura, copias y auditoría configurables, validación y política de seguridad publicada; consulta arriba su alcance y límites.
 - **Privilegios del proceso:** hereda los privilegios del proceso que lo inicia y no solicita elevación.
 - **Flujo de trabajo Plan D:** desarrollo exclusivamente contra clones locales canónicos y `origin/main` de GitHub.
-- **Política de seguridad publicada:** los compromisos de respuesta, clasificación y corrección figuran en `SECURITY.md`; los canales de divulgación incluyen `security@ellmos.ai` y `security@open-bricks.org`.
+- **Política de seguridad publicada:** los compromisos de respuesta, clasificación y corrección figuran en `SECURITY.md`; los canales de divulgación incluyen GitHub Private Vulnerability Reporting.
 
 ## Relacionados
 
@@ -780,9 +780,6 @@ Tal como se establece en [SECURITY.md](SECURITY.md), la política de seguridad p
 - **Compromiso de respuesta inicial:** la política publicada establece una primera respuesta en un plazo de **48 horas** (`INV-SLA-10`).
 - **Compromiso de clasificación:** la política publicada establece la evaluación de vulnerabilidades en un plazo de **5 días laborables**.
 - **Compromiso de corrección:** la política publicada establece la corrección coordinada en un plazo de **30 días naturales tras la confirmación** de una vulnerabilidad notificada.
-- **Canales de contacto directo:**
-  - `security@open-bricks.org`
-  - `security@ellmos.ai`
-  - `lukas@open-bricks.org`
+- **GitHub Private Vulnerability Reporting / SECURITY.md:** no monitored mailbox; see `SECURITY.md` (GitHub Private Vulnerability Reporting, detail-free fallback).
 
 Estos son compromisos de política; este documento no presenta mediciones del rendimiento real de respuesta.

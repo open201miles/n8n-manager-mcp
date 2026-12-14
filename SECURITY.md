@@ -25,13 +25,17 @@ Wenn Sie eine Sicherheitslücke in **n8n-manager-mcp** finden, melden Sie diese 
 2. Tragen Sie Titel, Beschreibung, Schweregrad und betroffene Versionen ein
 3. Reichen Sie die Meldung privat ein
 
-Falls Private Vulnerability Reporting im Repository noch nicht aktiv ist, kontaktieren Sie das Sicherheitsteam direkt per E-Mail unter `security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com` oder `lukas@open-bricks.org` und veröffentlichen Sie keine Details in einem öffentlichen Issue.
+Falls Private Vulnerability Reporting im Repository noch nicht aktiv ist (Meldeformular: https://github.com/open201miles/n8n-manager-mcp/security/advisories/new):
+
+**Ausweichweg, falls der Link oben kein Meldeformular zeigt** (private Meldungen sind für dieses Repository nicht aktiviert): eine [detailfreie Sicherheitskontakt-Anfrage](https://github.com/open201miles/n8n-manager-mcp/issues/new?title=Security%20contact%20request) eröffnen, die nur die Worte „Security contact request“ enthält - keine Schwachstellendetails, Logs, Pfade oder Daten. Ein Maintainer vereinbart dann einen vertraulichen Kanal.
+
+Derzeit gibt es kein überwachtes Postfach für Sicherheitsmeldungen; bitte nicht per E-Mail melden und niemals Schwachstellendetails in ein öffentliches Issue schreiben.
 
 ### Reaktionszeit & SLA
 
 - **Erstreaktion:** Innerhalb von **48 Stunden**
 - **Triage & Bestätigung:** Innerhalb von **5 Werktagen**
-- **Behebungszusage (Remediation SLA):** Verbindliche Behebung und Bereitstellung eines Sicherheitspatches innerhalb von maximal **30 Tagen** nach Bestätigung einer gemeldeten Schwachstelle
+- **Behebungsziel (Remediation SLA, Best-Effort, keine vertragliche Zusage):** Angestrebte Behebung und Bereitstellung eines Sicherheitspatches innerhalb von maximal **30 Tagen** nach Bestätigung einer gemeldeten Schwachstelle
 - **Patch-Bereitstellung:** Zeitnah nach Verifikation über GitHub Releases und npm Registry
 
 ### Integrierte Schutz- und Sicherheitsmechanismen
@@ -71,13 +75,17 @@ If you discover a security vulnerability in **n8n-manager-mcp**, please report i
 2. Fill out title, description, severity rating, and affected versions
 3. Submit privately (not visible to the public until resolved and disclosed)
 
-If Private Vulnerability Reporting is not yet active, please contact the security team directly via email at `security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com`, or `lukas@open-bricks.org`.
+If Private Vulnerability Reporting is not yet active (reporting form: https://github.com/open201miles/n8n-manager-mcp/security/advisories/new):
+
+**Fallback if the link above shows no reporting form** (private reporting is not enabled for this repository): open a [detail-free security contact request](https://github.com/open201miles/n8n-manager-mcp/issues/new?title=Security%20contact%20request) that contains only the words "Security contact request" - no vulnerability details, logs, paths or data. A maintainer will then arrange a private channel.
+
+There is currently no monitored security mailbox; please do not report by e-mail and never put vulnerability details into a public issue.
 
 ### Response Timeline & SLA
 
 - **Initial Response:** Within **48 hours**
 - **Triage & Confirmation:** Within **5 business days**
-- **Remediation SLA:** Binding resolution and security patch release within a maximum of **30 days** following confirmation of a reported vulnerability
+- **Remediation SLA (best-effort target, not a contractual guarantee):** Targeted resolution and security patch release within a maximum of **30 days** following confirmation of a reported vulnerability
 - **Patch Release:** As fast as possible following verification via GitHub Releases and npm registry
 
 ### Built-in Safety Controls & Invariants
