@@ -7,15 +7,12 @@
 *Part of the [ellmos-ai](https://github.com/ellmos-ai) family and the [open-bricks](https://github.com/open-bricks) umbrella.*
 
 [![npm](https://img.shields.io/npm/v/n8n-manager-mcp.svg)](https://www.npmjs.com/package/n8n-manager-mcp)
-[![Tests](https://img.shields.io/badge/Tests-213%20passed-brightgreen.svg)](https://github.com/open201miles/n8n-manager-mcp/actions/workflows/tests.yml)
 [![MCP Tools](https://img.shields.io/badge/MCP%20Tools-19%20tools-blue.svg)](https://github.com/open201miles/n8n-manager-mcp)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-blue.svg)](https://nodejs.org)
 [![Safety](https://img.shields.io/badge/Safety-Backups%20%7C%20Audit%20%7C%20Read--Only-success.svg)](SECURITY.md)
-[![Security](https://img.shields.io/badge/Security-48h%20SLA%20%7C%20Local--First-blue.svg)](SECURITY.md)
 [![Third-Party](https://img.shields.io/badge/Third--Party-License%20inventory-success.svg)](THIRD_PARTY_LICENSES.md)
 [![Dependency Inventory: Plain Text](https://img.shields.io/badge/Dependency%20Inventory-Plain%20Text-success.svg)](THIRD_PARTY_LICENSES.txt)
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
-[![Verified](https://img.shields.io/badge/Verified-2026--11--15-blue.svg)](llms.txt)
 [![Last-Checked](https://img.shields.io/badge/Last--Checked-2026--11--15-success.svg)](llms.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![LLM Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-orange.svg)](llms.txt)
@@ -237,17 +234,6 @@ sequenceDiagram
 | **[PERSONA-03] SecOps, Compliance & Risk Teams** | Read-only controls, optional local audit logging, and local backup files | Configure a read-only ceiling or inspect local records; configured n8n/manager endpoints still receive requests, and local files may contain workflow data or API keys. | `safe n8n mcp server`, `read-only n8n automation`, `audit log n8n ai integration` |
 | **[PERSONA-04] Ecosystem Builders & Tool Integrators** | MCP tool schemas, manifests, TypeScript source, and test/smoke commands | Integrate the registered tools and validate changes with the repository test and smoke commands; CI currently runs on Ubuntu. | `modelcontextprotocol n8n`, `glama n8n-manager-mcp`, `smithery n8n workflow` |
 
-### High-Intent Search Queries
-
-- `n8n mcp server claude code`
-- `ai assistant n8n workflow management`
-- `local-first n8n mcp stdio`
-- `safe n8n automated workflow mutation`
-- `n8n multi-server workflow sync mcp`
-- `n8n describe nodes offline catalog`
-- `n8n MCP stdio with configured server endpoints`
-- `modelcontextprotocol n8n typescript`
-
 ---
 
 <a id="sec-05"></a>
@@ -268,7 +254,7 @@ sequenceDiagram
 | **Input and backup paths** | Numeric fields have explicit bounds; backup path segments are sanitized and real-path/symlink checks are used by backup, listing, and restore operations. | These checks are scoped to those inputs and file operations. They do not establish immunity to all traversal, prototype-pollution, or malformed-payload failures. |
 | **Optional manager history** | `n8n_manager_history` reads from the configured manager when `N8N_MCP_MANAGER_URL` is set and does not fall back to a direct n8n query if that manager is unreachable. | This option makes a request to the configured manager endpoint. |
 | **Offline node catalog** | `n8n_describe_nodes` lists common node types and short descriptions without an API request. | It does not provide complete node schemas or required properties. |
-| **Verification and security policy** | GitHub Actions runs build, test, smoke/package checks on Ubuntu with Node.js 20 and 22. `SECURITY.md` publishes response, triage, and remediation commitments. | This CI configuration is not cross-platform assurance. The security timings are policy commitments, not a record of observed response performance. |
+| **Verification and security policy** | GitHub Actions runs build, test, smoke/package checks on Ubuntu with Node.js 20 and 22. `SECURITY.md` publishes response, triage, and remediation goals. | This CI configuration is not cross-platform assurance. The security timings are policy goals, not a record of observed response performance. |
 
 ---
 
@@ -292,7 +278,7 @@ These reference IDs group implementation areas; they are not external certificat
 | `INV-PRIV-07` | The server does not request privilege elevation. | The Node process inherits its launcher's privileges; no privilege-dropping or `RunAsInvoker` enforcement is implemented. |
 | `INV-SEAM-08` | `n8n_manager_history` uses the optional `N8N_MCP_MANAGER_URL` integration and does not fall back to a direct n8n query when the manager is unreachable. | When enabled, it makes a request to the configured manager endpoint. |
 | `INV-NODE-09` | The bundled catalog describes common node types by category. | It does not return full schemas or required properties. |
-| `INV-SLA-10` | GitHub Actions runs build, test, smoke, and package checks on Ubuntu with Node.js 20 and 22. `SECURITY.md` publishes response, triage, and remediation commitments. | This CI configuration is not cross-platform assurance. The security timings are policy commitments, not proof of actual response performance. |
+| `INV-SLA-10` | GitHub Actions runs build, test, smoke, and package checks on Ubuntu with Node.js 20 and 22. `SECURITY.md` publishes response, triage, and remediation goals. | This CI configuration is not cross-platform assurance. The security timings are policy goals, not proof of actual response performance. |
 
 <a id="sec-07"></a>
 <a id="7-features"></a>
@@ -655,7 +641,7 @@ Contributions are welcome! Please review [CONTRIBUTING.md](CONTRIBUTING.md) and 
 - **Implementation areas (`INV-LOCAL-01` to `INV-SLA-10`)**: stdio transport, read-only mode, configurable backups and audit logging, validation, and the published security policy; see the documented scope and limits above.
 - **Process privileges:** the process inherits the privileges of its launcher and does not request elevation.
 - **Plan D Workflow**: Development strictly against canonical local clones and GitHub `origin/main`.
-- **Published security policy:** Response, triage, and remediation commitments are listed in `SECURITY.md`; reports go through GitHub Private Vulnerability Reporting (detail-free fallback in `SECURITY.md`; no monitored mailbox).
+- **Published security policy:** Response, triage, and remediation goals are listed in `SECURITY.md`; reports go through GitHub Private Vulnerability Reporting (detail-free fallback in `SECURITY.md`; no monitored mailbox).
 
 ## Related
 
@@ -799,10 +785,10 @@ This project is an unpaid open-source donation under the MIT License. Liability 
 
 ### Security Response SLA & Vulnerability Reporting
 
-As stated in [SECURITY.md](SECURITY.md), the published security policy makes these response, triage, and remediation commitments:
-- **Initial Response Commitment:** The published policy sets an initial response within **48 hours** (`INV-SLA-10`).
-- **Triage Commitment:** The published policy sets vulnerability assessment within **5 business days**.
-- **Remediation Commitment:** The published policy sets coordinated security remediation within **30 calendar days after confirmation** of a reported vulnerability.
+As stated in [SECURITY.md](SECURITY.md), the published security policy sets these response, triage, and remediation goals:
+- **Initial Response Goal:** The published policy sets an initial response within **48 hours** (`INV-SLA-10`).
+- **Triage Goal:** The published policy sets vulnerability assessment within **5 business days**.
+- **Remediation Goal:** The published policy sets coordinated security remediation within **30 calendar days after confirmation** of a reported vulnerability.
 - **Direct Contact Endpoints:** none by e-mail (no monitored mailbox); use GitHub Private Vulnerability Reporting or the detail-free fallback in `SECURITY.md`.
 
-These are policy commitments; this document does not report measured response performance.
+These are policy goals; this document does not report measured response performance.

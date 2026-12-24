@@ -7,15 +7,12 @@
 *属于 [ellmos-ai](https://github.com/ellmos-ai) 项目系列和 [open-bricks](https://github.com/open-bricks) 统合项目。*
 
 [![npm](https://img.shields.io/npm/v/n8n-manager-mcp.svg)](https://www.npmjs.com/package/n8n-manager-mcp)
-[![测试](https://img.shields.io/badge/Tests-213%20passed-brightgreen.svg)](https://github.com/open201miles/n8n-manager-mcp/actions/workflows/tests.yml)
 [![MCP 工具](https://img.shields.io/badge/MCP%20Tools-19%20tools-blue.svg)](https://github.com/open201miles/n8n-manager-mcp)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-blue.svg)](https://nodejs.org)
 [![安全性](https://img.shields.io/badge/Safety-Backups%20%7C%20Audit%20%7C%20Read--Only-success.svg)](SECURITY.md)
-[![安全防护](https://img.shields.io/badge/Security-48h%20SLA%20%7C%20Local--First-blue.svg)](SECURITY.md)
 [![第三方](https://img.shields.io/badge/Third--Party-License%20inventory-success.svg)](THIRD_PARTY_LICENSES.md)
 [![依赖清单：纯文本](https://img.shields.io/badge/Dependency%20Inventory-Plain%20Text-success.svg)](THIRD_PARTY_LICENSES.txt)
 [![署名：NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
-[![已验证](https://img.shields.io/badge/Verified-2026--11--15-blue.svg)](llms.txt)
 [![最近检查](https://img.shields.io/badge/Last--Checked-2026--11--15-success.svg)](llms.txt)
 [![许可证：MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![适用于 LLM](https://img.shields.io/badge/LLM--Ready-llms.txt-orange.svg)](llms.txt)
@@ -48,7 +45,7 @@
 | 15 | [📜 第三方许可证与透明度](#sec-15) ([#third-party-licenses--transparency](#third-party-licenses--transparency)) | 项目许可证和依赖项许可证清单 |
 | 16 | [📈 营销与用户画像日志](#sec-16) ([#marketing--personas-log](#marketing--personas-log)) | 完整的定位日志、关键词矩阵和三阶段路线图 |
 | 17 | [📝 更新日志](#sec-17) ([#changelog](#changelog)) | 完整的发行说明、安全加固和可发现性变更记录 |
-| 18 | [⚖️ 责任说明](#sec-18) ([#haftung--liability](#haftung--liability)) | 根据 §§ 516 ff. BGB 作出的开源无偿赠与声明、MIT 免责声明和 48 小时响应承诺 |
+| 18 | [⚖️ 责任说明](#sec-18) ([#haftung--liability](#haftung--liability)) | 根据 §§ 516 ff. BGB 作出的开源无偿赠与声明、MIT 免责声明和 48 小时响应目标 |
 
 ---
 
@@ -237,17 +234,6 @@ sequenceDiagram
 | **[PERSONA-03] SecOps、合规与风险团队** | 只读控制、可选本地审计日志和本地备份文件 | 配置只读上限或检查本地记录；已配置的 n8n/管理器端点仍会收到请求，本地文件可能包含工作流数据或 API 密钥。 | `safe n8n mcp server`, `read-only n8n automation`, `audit log n8n ai integration` |
 | **[PERSONA-04] 生态构建者与工具集成者** | MCP 工具模式、清单、TypeScript 源码以及测试/smoke 命令 | 集成已注册的工具，并使用仓库测试和 smoke 命令验证更改；当前 CI 在 Ubuntu 上运行。 | `modelcontextprotocol n8n`, `glama n8n-manager-mcp`, `smithery n8n workflow` |
 
-### 搜索意图较强的查询
-
-- `n8n mcp server claude code`
-- `ai assistant n8n workflow management`
-- `local-first n8n mcp stdio`
-- `safe n8n automated workflow mutation`
-- `n8n multi-server workflow sync mcp`
-- `n8n describe nodes offline catalog`
-- `n8n MCP stdio with configured server endpoints`
-- `modelcontextprotocol n8n typescript`
-
 ---
 
 <a id="sec-05"></a>
@@ -268,7 +254,7 @@ sequenceDiagram
 | **输入与备份路径** | 数值字段有明确范围；备份、列表和恢复操作会清理备份路径段，并检查真实路径/符号链接。 | 这些检查仅适用于相关输入和文件操作，并不能保证免受所有路径穿越、原型污染或格式错误载荷导致的故障。 |
 | **可选管理器历史** | 可选工具 `n8n_manager_history` 会在设置 `N8N_MCP_MANAGER_URL` 时从已配置的管理器读取；如果管理器无法访问，不会回退到直接查询 n8n。 | 启用此选项会向已配置的管理器端点发送请求。 |
 | **离线节点目录** | `n8n_describe_nodes` 无需 API 请求即可列出常见节点类型和简短说明。 | 不提供完整节点模式或必填属性。 |
-| **验证与安全策略** | GitHub Actions 在 Ubuntu 和 Node.js 20、22 上运行构建、测试、smoke/打包检查。`SECURITY.md` 公布了响应、初步评估和修复承诺。 | 此 CI 配置不构成跨平台保证。安全响应时限是策略承诺，不代表实测的响应表现。 |
+| **验证与安全策略** | GitHub Actions 在 Ubuntu 和 Node.js 20、22 上运行构建、测试、smoke/打包检查。`SECURITY.md` 公布了响应、初步评估和修复目标。 | 此 CI 配置不构成跨平台保证。安全响应时限是策略目标，不代表实测的响应表现。 |
 
 ---
 
@@ -292,7 +278,7 @@ sequenceDiagram
 | `INV-PRIV-07` | 服务器不会请求提升权限。 | Node 进程继承启动它的进程权限；未实现权限降级或强制 `RunAsInvoker`。 |
 | `INV-SEAM-08` | `n8n_manager_history` 使用可选的 `N8N_MCP_MANAGER_URL` 集成；管理器无法访问时不会回退到直接查询 n8n。 | 启用时会向已配置的管理器端点发送请求。 |
 | `INV-NODE-09` | 内置目录按类别介绍常见节点类型。 | 不会返回完整节点模式或必填属性。 |
-| `INV-SLA-10` | GitHub Actions 在 Ubuntu 和 Node.js 20、22 上运行构建、测试、smoke 和打包检查。`SECURITY.md` 公布了响应、初步评估和修复承诺。 | 此 CI 配置不构成跨平台保证。安全响应时限是策略承诺，不是实际响应表现的证明。 |
+| `INV-SLA-10` | GitHub Actions 在 Ubuntu 和 Node.js 20、22 上运行构建、测试、smoke 和打包检查。`SECURITY.md` 公布了响应、初步评估和修复目标。 | 此 CI 配置不构成跨平台保证。安全响应时限是策略目标，不是实际响应表现的证明。 |
 
 <a id="sec-07"></a>
 <a id="7-features"></a>
@@ -642,7 +628,7 @@ npm run smoke         # Manual stdio MCP smoke test (requires npm run build firs
 - **实现范围（`INV-LOCAL-01` 至 `INV-SLA-10`）**：stdio 传输、只读模式、可配置备份与审计日志、验证以及已发布的安全政策；范围和限制见上文。
 - **进程权限：**进程继承启动它的程序所具有的权限，不会请求提权。
 - **Plan D 工作流：**开发严格基于规范的本地克隆和 GitHub `origin/main`。
-- **已发布的安全政策：**响应、初步评估和修复承诺列于 `SECURITY.md`；协调披露联系人包括 GitHub Private Vulnerability Reporting。
+- **已发布的安全政策：**响应、初步评估和修复目标列于 `SECURITY.md`；协调披露联系人包括 GitHub Private Vulnerability Reporting。
 
 ## 相关项目
 
@@ -786,10 +772,10 @@ MIT
 
 ### 安全响应 SLA 与漏洞报告
 
-如 [SECURITY.md](SECURITY.md) 所述，已发布的安全政策作出以下响应、初步评估和修复承诺：
-- **初始响应承诺：**已发布的政策规定在 **48 小时**内作出初步响应（`INV-SLA-10`）。
-- **初步评估承诺：**已发布的政策规定在 **5 个工作日**内评估漏洞。
-- **修复承诺：**已发布的政策规定，在确认所报告的漏洞后 **30 个日历日**内协调完成安全修复。
+如 [SECURITY.md](SECURITY.md) 所述，已发布的安全政策设定以下响应、初步评估和修复目标：
+- **初始响应目标：**已发布的政策规定在 **48 小时**内作出初步响应（`INV-SLA-10`）。
+- **初步评估目标：**已发布的政策规定在 **5 个工作日**内评估漏洞。
+- **修复目标：**已发布的政策规定，在确认所报告的漏洞后 **30 个日历日**内协调完成安全修复。
 - **GitHub Private Vulnerability Reporting / SECURITY.md:** no monitored mailbox; see `SECURITY.md` (GitHub Private Vulnerability Reporting, detail-free fallback).
 
-以上均为政策承诺；本文不报告实际测得的响应表现。
+以上均为政策目标；本文不报告实际测得的响应表现。

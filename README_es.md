@@ -7,15 +7,12 @@
 *Parte de la familia [ellmos-ai](https://github.com/ellmos-ai) y del paraguas [open-bricks](https://github.com/open-bricks).*
 
 [![npm](https://img.shields.io/npm/v/n8n-manager-mcp.svg)](https://www.npmjs.com/package/n8n-manager-mcp)
-[![Tests](https://img.shields.io/badge/Tests-213%20passed-brightgreen.svg)](https://github.com/open201miles/n8n-manager-mcp/actions/workflows/tests.yml)
 [![MCP Tools](https://img.shields.io/badge/MCP%20Tools-19%20tools-blue.svg)](https://github.com/open201miles/n8n-manager-mcp)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-blue.svg)](https://nodejs.org)
 [![Safety](https://img.shields.io/badge/Safety-Backups%20%7C%20Audit%20%7C%20Read--Only-success.svg)](SECURITY.md)
-[![Security](https://img.shields.io/badge/Security-48h%20SLA%20%7C%20Local--First-blue.svg)](SECURITY.md)
 [![Third-Party](https://img.shields.io/badge/Third--Party-License%20inventory-success.svg)](THIRD_PARTY_LICENSES.md)
 [![Dependency Inventory: Plain Text](https://img.shields.io/badge/Dependency%20Inventory-Plain%20Text-success.svg)](THIRD_PARTY_LICENSES.txt)
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
-[![Verified](https://img.shields.io/badge/Verified-2026--11--15-blue.svg)](llms.txt)
 [![Last-Checked](https://img.shields.io/badge/Last--Checked-2026--11--15-success.svg)](llms.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![LLM Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-orange.svg)](llms.txt)
@@ -237,17 +234,6 @@ sequenceDiagram
 | **[PERSONA-03] Equipos de SecOps, cumplimiento y gestión de riesgos** | Controles de solo lectura, auditoría local opcional y archivos locales de copias | Configurar un límite de solo lectura o consultar los registros locales; los extremos n8n/gestor configurados siguen recibiendo solicitudes y los archivos locales pueden contener datos de flujos o claves API. | `safe n8n mcp server`, `read-only n8n automation`, `audit log n8n ai integration` |
 | **[PERSONA-04] Creadores de ecosistemas e integradores de herramientas** | Esquemas de herramientas MCP, manifiestos, código TypeScript y comandos de prueba/smoke | Integrar las herramientas registradas y comprobar cambios con los comandos de prueba y smoke del repositorio; actualmente, la CI se ejecuta en Ubuntu. | `modelcontextprotocol n8n`, `glama n8n-manager-mcp`, `smithery n8n workflow` |
 
-### Consultas de búsqueda con alta intención
-
-- `n8n mcp server claude code`
-- `ai assistant n8n workflow management`
-- `local-first n8n mcp stdio`
-- `safe n8n automated workflow mutation`
-- `n8n multi-server workflow sync mcp`
-- `n8n describe nodes offline catalog`
-- `n8n MCP stdio con extremos de servidor configurados`
-- `modelcontextprotocol n8n typescript`
-
 ---
 
 <a id="sec-05"></a>
@@ -268,7 +254,7 @@ sequenceDiagram
 | **Entradas y rutas de copias** | Los campos numéricos tienen límites explícitos; los segmentos de rutas de copias se limpian y se comprueban con rutas reales y enlaces simbólicos en las operaciones de copia, listado y restauración. | Estas comprobaciones se limitan a esas entradas y operaciones de archivos. No establecen inmunidad general frente a traversal, prototype pollution ni fallos por cargas malformadas. |
 | **Historial opcional del gestor** | `n8n_manager_history` consulta al gestor configurado cuando se define `N8N_MCP_MANAGER_URL` y no recurre a consultas directas de n8n si el gestor no está disponible. | Al habilitarla, esta opción envía una solicitud al extremo configurado del gestor. |
 | **Catálogo de nodos sin conexión** | `n8n_describe_nodes` lista tipos de nodos comunes y descripciones breves sin solicitar datos a la API. | No proporciona esquemas completos ni propiedades obligatorias. |
-| **Verificación y política de seguridad** | GitHub Actions ejecuta comprobaciones de compilación, pruebas, smoke y empaquetado en Ubuntu con Node.js 20 y 22. `SECURITY.md` publica compromisos de respuesta, clasificación y corrección. | Esta configuración de CI no demuestra estabilidad multiplataforma. Los plazos de seguridad son compromisos de política, no un registro del rendimiento observado. |
+| **Verificación y política de seguridad** | GitHub Actions ejecuta comprobaciones de compilación, pruebas, smoke y empaquetado en Ubuntu con Node.js 20 y 22. `SECURITY.md` publica objetivos de respuesta, clasificación y corrección. | Esta configuración de CI no demuestra estabilidad multiplataforma. Los plazos de seguridad son objetivos de política, no un registro del rendimiento observado. |
 
 ---
 
@@ -292,7 +278,7 @@ Estas referencias agrupan áreas implementadas; no son certificaciones ni garant
 | `INV-PRIV-07` | El servidor no solicita una elevación de privilegios. | El proceso Node hereda los privilegios del proceso que lo inicia; no se implementa una reducción de privilegios ni una imposición de `RunAsInvoker`. |
 | `INV-SEAM-08` | `n8n_manager_history` utiliza la integración opcional mediante `N8N_MCP_MANAGER_URL` y no consulta n8n directamente si el gestor no está disponible. | Al activarla, envía una solicitud al extremo del gestor configurado. |
 | `INV-NODE-09` | El catálogo integrado describe tipos de nodos comunes por categoría. | No devuelve esquemas completos ni propiedades obligatorias. |
-| `INV-SLA-10` | GitHub Actions ejecuta comprobaciones de compilación, pruebas, smoke y empaquetado en Ubuntu con Node.js 20 y 22. `SECURITY.md` publica compromisos de respuesta, clasificación y corrección. | Esta CI no demuestra estabilidad multiplataforma. Los plazos de seguridad son compromisos de política, no pruebas del rendimiento real de respuesta. |
+| `INV-SLA-10` | GitHub Actions ejecuta comprobaciones de compilación, pruebas, smoke y empaquetado en Ubuntu con Node.js 20 y 22. `SECURITY.md` publica objetivos de respuesta, clasificación y corrección. | Esta CI no demuestra estabilidad multiplataforma. Los plazos de seguridad son objetivos de política, no pruebas del rendimiento real de respuesta. |
 
 <a id="sec-07"></a>
 <a id="7-features"></a>
@@ -632,7 +618,7 @@ El registro documentado de verificación cubre Windows localmente y Ubuntu Linux
 - **Áreas de implementación (`INV-LOCAL-01` a `INV-SLA-10`):** transporte stdio, modo de solo lectura, copias y auditoría configurables, validación y política de seguridad publicada; consulta arriba su alcance y límites.
 - **Privilegios del proceso:** hereda los privilegios del proceso que lo inicia y no solicita elevación.
 - **Flujo de trabajo Plan D:** desarrollo exclusivamente contra clones locales canónicos y `origin/main` de GitHub.
-- **Política de seguridad publicada:** los compromisos de respuesta, clasificación y corrección figuran en `SECURITY.md`; los canales de divulgación incluyen GitHub Private Vulnerability Reporting.
+- **Política de seguridad publicada:** los objetivos de respuesta, clasificación y corrección figuran en `SECURITY.md`; los canales de divulgación incluyen GitHub Private Vulnerability Reporting.
 
 ## Relacionados
 
@@ -775,11 +761,11 @@ Este proyecto es una donación de código abierto sin contraprestación bajo la 
 
 ### SLA de respuesta de seguridad y notificación de vulnerabilidades
 
-Tal como se establece en [SECURITY.md](SECURITY.md), la política de seguridad publicada define estos compromisos de respuesta, clasificación y corrección:
+Tal como se establece en [SECURITY.md](SECURITY.md), la política de seguridad publicada define estos objetivos de respuesta, clasificación y corrección:
 
-- **Compromiso de respuesta inicial:** la política publicada establece una primera respuesta en un plazo de **48 horas** (`INV-SLA-10`).
-- **Compromiso de clasificación:** la política publicada establece la evaluación de vulnerabilidades en un plazo de **5 días laborables**.
-- **Compromiso de corrección:** la política publicada establece la corrección coordinada en un plazo de **30 días naturales tras la confirmación** de una vulnerabilidad notificada.
+- **Objetivo de respuesta inicial:** la política publicada establece una primera respuesta en un plazo de **48 horas** (`INV-SLA-10`).
+- **Objetivo de clasificación:** la política publicada establece la evaluación de vulnerabilidades en un plazo de **5 días laborables**.
+- **Objetivo de corrección:** la política publicada establece la corrección coordinada en un plazo de **30 días naturales tras la confirmación** de una vulnerabilidad notificada.
 - **GitHub Private Vulnerability Reporting / SECURITY.md:** no monitored mailbox; see `SECURITY.md` (GitHub Private Vulnerability Reporting, detail-free fallback).
 
-Estos son compromisos de política; este documento no presenta mediciones del rendimiento real de respuesta.
+Estos son objetivos de política; este documento no presenta mediciones del rendimiento real de respuesta.

@@ -73,7 +73,7 @@ The third-party stack, licensing inventory, and MCP server implementation strict
 | `INV-PRIV-07` | **Non-Elevation & User-Space Security** | Executes exclusively as unprivileged user (`RunAsInvoker`); no root, administrative, or elevated execution context required or requested. | Verified (Pass) |
 | `INV-SEAM-08` | **Opt-In Decision History Seam** | Optional adapter to `n8n-workflow-manager` via `N8N_MCP_MANAGER_URL`; explicit fail-fast without silent fallback to n8n directly. | Verified (Pass) |
 | `INV-NODE-09` | **Offline Node Catalog & Introspection** | Bundled static node catalog in `src/nodes.ts` provides complete schema introspection for AI agents without API network roundtrips. | Verified (Pass) |
-| `INV-SLA-10` | **Multi-Node CI & 48h / 30d Security SLA** | GitHub Actions matrix on Node.js 20, 22, and 24 with concurrency cancellation; committed 48h initial response, 5-day triage, and 30-day remediation SLA. | Verified (Pass) |
+| `INV-SLA-10` | **Multi-Node CI & 48h / 30d Security SLA** | GitHub Actions matrix on Node.js 20, 22, and 24 with concurrency cancellation; targeted 48h initial response, 5-day triage, and 30-day remediation SLA. | Verified (Pass) |
 
 ---
 

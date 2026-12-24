@@ -7,15 +7,12 @@
 *[ellmos-ai](https://github.com/ellmos-ai) ファミリーおよび [open-bricks](https://github.com/open-bricks) の統括プロジェクトの一員です。*
 
 [![npm](https://img.shields.io/npm/v/n8n-manager-mcp.svg)](https://www.npmjs.com/package/n8n-manager-mcp)
-[![テスト](https://img.shields.io/badge/Tests-213%20passed-brightgreen.svg)](https://github.com/open201miles/n8n-manager-mcp/actions/workflows/tests.yml)
 [![MCP ツール](https://img.shields.io/badge/MCP%20Tools-19%20tools-blue.svg)](https://github.com/open201miles/n8n-manager-mcp)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-blue.svg)](https://nodejs.org)
 [![安全性](https://img.shields.io/badge/Safety-Backups%20%7C%20Audit%20%7C%20Read--Only-success.svg)](SECURITY.md)
-[![セキュリティ](https://img.shields.io/badge/Security-48h%20SLA%20%7C%20Local--First-blue.svg)](SECURITY.md)
 [![サードパーティ](https://img.shields.io/badge/Third--Party-License%20inventory-success.svg)](THIRD_PARTY_LICENSES.md)
 [![依存関係一覧: テキスト形式](https://img.shields.io/badge/Dependency%20Inventory-Plain%20Text-success.svg)](THIRD_PARTY_LICENSES.txt)
 [![帰属表示: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
-[![確認済み](https://img.shields.io/badge/Verified-2026--11--15-blue.svg)](llms.txt)
 [![最終確認](https://img.shields.io/badge/Last--Checked-2026--11--15-success.svg)](llms.txt)
 [![ライセンス: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![LLM 対応](https://img.shields.io/badge/LLM--Ready-llms.txt-orange.svg)](llms.txt)
@@ -237,17 +234,6 @@ sequenceDiagram
 | **[PERSONA-03] SecOps、コンプライアンス、リスク管理チーム** | 読み取り専用制御、任意のローカル監査ログ、ローカルバックアップファイル | 読み取り専用の上限を設定するか、ローカル記録を確認します。設定済みの n8n／マネージャーのエンドポイントには引き続きリクエストが送られ、ローカルファイルにはワークフローデータや API キーが含まれる場合があります。 | `safe n8n mcp server`, `read-only n8n automation`, `audit log n8n ai integration` |
 | **[PERSONA-04] エコシステム構築者とツール統合担当者** | MCP ツールスキーマ、マニフェスト、TypeScript ソース、テスト／スモークコマンド | 登録済みツールを統合し、リポジトリのテストとスモークコマンドで変更を検証します。現在 CI は Ubuntu で実行されます。 | `modelcontextprotocol n8n`, `glama n8n-manager-mcp`, `smithery n8n workflow` |
 
-### 検索意図の強い検索クエリ
-
-- `n8n mcp server claude code`
-- `ai assistant n8n workflow management`
-- `local-first n8n mcp stdio`
-- `safe n8n automated workflow mutation`
-- `n8n multi-server workflow sync mcp`
-- `n8n describe nodes offline catalog`
-- `n8n MCP stdio with configured server endpoints`
-- `modelcontextprotocol n8n typescript`
-
 ---
 
 <a id="sec-05"></a>
@@ -268,7 +254,7 @@ sequenceDiagram
 | **入力とバックアップパス** | 数値フィールドには明示的な範囲があり、バックアップ、一覧表示、復元の各操作ではパス要素のサニタイズと実パス／シンボリックリンクの検査を行います。 | これらの検査は該当する入力とファイル操作に限られます。あらゆるパストラバーサル、プロトタイプ汚染、不正なペイロードによる障害を防ぐ保証ではありません。 |
 | **任意のマネージャー履歴** | `n8n_manager_history` は `N8N_MCP_MANAGER_URL` が設定されている場合、設定済みマネージャーから読み込みます。マネージャーに接続できなくても n8n への直接照会にはフォールバックしません。 | この機能は設定済みマネージャーのエンドポイントにリクエストを送ります。 |
 | **オフラインノードカタログ** | `n8n_describe_nodes` は API リクエストを行わず、一般的なノード種別と短い説明を一覧表示します。 | 完全なノードスキーマや必須プロパティは提供しません。 |
-| **検証とセキュリティ方針** | GitHub Actions は Ubuntu と Node.js 20／22 でビルド、テスト、スモーク／パッケージ検査を実行します。`SECURITY.md` には初回応答、トリアージ、修正に関する約束を記載しています。 | この CI 設定はクロスプラットフォームでの保証ではありません。セキュリティ対応時間は方針上の約束であり、実際の応答実績を示すものではありません。 |
+| **検証とセキュリティ方針** | GitHub Actions は Ubuntu と Node.js 20／22 でビルド、テスト、スモーク／パッケージ検査を実行します。`SECURITY.md` には初回応答、トリアージ、修正に関する目標を記載しています。 | この CI 設定はクロスプラットフォームでの保証ではありません。セキュリティ対応時間は方針上の目標であり、実際の応答実績を示すものではありません。 |
 
 ---
 
@@ -292,7 +278,7 @@ sequenceDiagram
 | `INV-PRIV-07` | サーバーは権限昇格を要求しません。 | Node プロセスは起動元の権限を引き継ぎます。権限降格や `RunAsInvoker` による強制は実装されていません。 |
 | `INV-SEAM-08` | `n8n_manager_history` は任意の `N8N_MCP_MANAGER_URL` 連携を使い、マネージャーに接続できない場合も n8n への直接照会にフォールバックしません。 | 有効にすると、設定済みマネージャーのエンドポイントにリクエストを送ります。 |
 | `INV-NODE-09` | 同梱カタログは一般的なノード種別をカテゴリ別に説明します。 | 完全なスキーマや必須プロパティは返しません。 |
-| `INV-SLA-10` | GitHub Actions は Ubuntu と Node.js 20／22 でビルド、テスト、スモーク、パッケージ検査を実行します。`SECURITY.md` には初回応答、トリアージ、修正に関する約束を記載しています。 | この CI 設定はクロスプラットフォームでの保証ではありません。セキュリティ対応時間は方針上の約束であり、実際の応答実績の証明ではありません。 |
+| `INV-SLA-10` | GitHub Actions は Ubuntu と Node.js 20／22 でビルド、テスト、スモーク、パッケージ検査を実行します。`SECURITY.md` には初回応答、トリアージ、修正に関する目標を記載しています。 | この CI 設定はクロスプラットフォームでの保証ではありません。セキュリティ対応時間は方針上の目標であり、実際の応答実績の証明ではありません。 |
 
 <a id="sec-07"></a>
 <a id="7-features"></a>
@@ -636,7 +622,7 @@ npm run smoke         # Manual stdio MCP smoke test (requires npm run build firs
 - **実装領域 (`INV-LOCAL-01`～`INV-SLA-10`)**: stdio 通信、読み取り専用モード、設定可能なバックアップと監査ログ、入力検証、公開済みのセキュリティ方針。対象範囲と制限は上記を参照してください。
 - **プロセス権限:** プロセスは起動元の権限を引き継ぎ、権限昇格を要求しません。
 - **Plan D ワークフロー**: 正規のローカルクローンと GitHub の `origin/main` を対象に開発します。
-- **公開済みセキュリティ方針:** 初回応答、トリアージ、修正に関する約束は `SECURITY.md` に記載されています。調整型開示の連絡先には GitHub Private Vulnerability Reporting が含まれます。
+- **公開済みセキュリティ方針:** 初回応答、トリアージ、修正に関する目標は `SECURITY.md` に記載されています。調整型開示の連絡先には GitHub Private Vulnerability Reporting が含まれます。
 
 ## 関連プロジェクト
 
@@ -780,10 +766,10 @@ MIT
 
 ### セキュリティ対応方針と脆弱性報告
 
-[SECURITY.md](SECURITY.md) に記載された公開セキュリティ方針では、次の初回応答、トリアージ、修正を約束しています:
-- **初回応答の約束:** 公開方針では、**48 時間以内**の初回応答を定めています（`INV-SLA-10`）。
-- **トリアージの約束:** 公開方針では、脆弱性評価を**5 営業日以内**に行うと定めています。
-- **修正の約束:** 公開方針では、報告された脆弱性の確認後 **30 暦日以内**に調整のうえセキュリティ修正を行うと定めています。
+[SECURITY.md](SECURITY.md) に記載された公開セキュリティ方針では、次の初回応答、トリアージ、修正を目標として定めています:
+- **初回応答の目標:** 公開方針では、**48 時間以内**の初回応答を定めています（`INV-SLA-10`）。
+- **トリアージの目標:** 公開方針では、脆弱性評価を**5 営業日以内**に行うと定めています。
+- **修正の目標:** 公開方針では、報告された脆弱性の確認後 **30 暦日以内**に調整のうえセキュリティ修正を行うと定めています。
 - **GitHub Private Vulnerability Reporting / SECURITY.md:** no monitored mailbox; see `SECURITY.md` (GitHub Private Vulnerability Reporting, detail-free fallback).
 
-これらは方針上の約束です。この文書は実測した対応実績を報告するものではありません。
+これらは方針上の目標です。この文書は実測した対応実績を報告するものではありません。

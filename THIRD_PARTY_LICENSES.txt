@@ -59,7 +59,7 @@ INV-TRAV-06   | Input Validation & Path Traversal Guard  | Zod numeric bounds & 
 INV-PRIV-07   | Non-Elevation (RunAsInvoker user-space)  | MIT (unprivileged user space execution)
 INV-SEAM-08   | Opt-In Decision History Seam             | N8N_MCP_MANAGER_URL fail-fast adapter
 INV-NODE-09   | Offline Node Catalog & Introspection     | Bundled in-memory schema catalog (no API roundtrip)
-INV-SLA-10    | Multi-Node CI & 48h Security SLA         | Node 20/22/24 matrix & 48h response commitment
+INV-SLA-10    | Multi-Node CI & 48h Security SLA         | Node 20/22/24 matrix & 48h response goal
 
 --------------------------------------------------------------------------------
 3. DIRECT RUNTIME DEPENDENCIES
@@ -320,7 +320,7 @@ Use at your own risk.
 
 Security Response SLA:
 In accordance with SECURITY.md and INV-SLA-10:
-- Initial Response SLA: guaranteed within 48 hours
-- Triage Commitment: vulnerability assessment within 5 business days
+- Initial Response SLA: targeted within 48 hours
+- Triage Goal: vulnerability assessment within 5 business days
 - Remediation SLA: coordinated security patches within 30 calendar days
 - Contact: GitHub Private Vulnerability Reporting (detail-free fallback in SECURITY.md; no monitored mailbox)

@@ -1,6 +1,6 @@
 # Contributing to n8n-manager-mcp
 
-Thank you for your interest in contributing to **n8n-manager-mcp**! This document describes the project workflow and current implementation areas. Security response and remediation commitments are published in `SECURITY.md`.
+Thank you for your interest in contributing to **n8n-manager-mcp**! This document describes the project workflow and current implementation areas. Security response and remediation goals are published in `SECURITY.md`.
 
 Please read these guidelines thoroughly before opening issues or submitting pull requests.
 
@@ -23,7 +23,7 @@ The reference IDs below group current source behavior and published policy for c
 | `INV-PRIV-07` | The server does not request privilege elevation. | The Node.js process inherits its launcher's privileges; no privilege-dropping mechanism or `RunAsInvoker` enforcement is implemented. |
 | `INV-SEAM-08` | Optional `n8n_manager_history` uses `N8N_MCP_MANAGER_URL` and does not fall back to querying n8n when the manager is unreachable. | When configured, it sends a request to the manager endpoint. |
 | `INV-NODE-09` | `n8n_describe_nodes` returns offline descriptions of common node types. | It does not provide complete node schemas or required properties. |
-| `INV-SLA-10` | GitHub Actions runs build, test, smoke, and package checks on Ubuntu with Node.js 20 and 22. `SECURITY.md` publishes response, triage, and remediation commitments. | CI does not establish cross-platform stability. The policy sets a 48-hour initial response, triage within 5 business days, and remediation within 30 calendar days after confirmation of a reported vulnerability; these are policy commitments, not a report of observed performance. |
+| `INV-SLA-10` | GitHub Actions runs build, test, smoke, and package checks on Ubuntu with Node.js 20 and 22. `SECURITY.md` publishes response, triage, and remediation goals. | CI does not establish cross-platform stability. The policy sets a 48-hour initial response, triage within 5 business days, and remediation within 30 calendar days after confirmation of a reported vulnerability; these are policy goals, not a report of observed performance. |
 
 ### 2. Development Workflow (Plan D)
 
@@ -69,7 +69,7 @@ Die folgenden Referenz-IDs ordnen aktuelles Quellverhalten und veröffentlichte 
 | `INV-PRIV-07` | Der Server fordert keine Rechteerhöhung an. | Der Node.js-Prozess erbt die Rechte des startenden Prozesses; ein Rechteabbau oder eine `RunAsInvoker`-Erzwingung ist nicht implementiert. |
 | `INV-SEAM-08` | `n8n_manager_history` verwendet optional `N8N_MCP_MANAGER_URL` und fragt bei Nichterreichbarkeit des Managers nicht direkt n8n ab. | Bei Einrichtung wird eine Anfrage an den Manager-Endpunkt gesendet. |
 | `INV-NODE-09` | `n8n_describe_nodes` liefert Offline-Beschreibungen gängiger Node-Typen. | Vollständige Node-Schemas oder Pflichtparameter werden nicht bereitgestellt. |
-| `INV-SLA-10` | GitHub Actions führt Build-, Test-, Smoke- und Paketprüfungen auf Ubuntu mit Node.js 20 und 22 aus. `SECURITY.md` veröffentlicht Reaktions-, Triage- und Behebungszusagen. | Die CI belegt keine plattformübergreifende Stabilität. Die Richtlinie setzt eine erste Reaktion binnen 48 Stunden, Triage binnen 5 Werktagen und Behebung binnen 30 Kalendertagen nach Bestätigung einer gemeldeten Schwachstelle fest; dies sind Richtlinienzusagen, keine Messwerte zur tatsächlichen Leistung. |
+| `INV-SLA-10` | GitHub Actions führt Build-, Test-, Smoke- und Paketprüfungen auf Ubuntu mit Node.js 20 und 22 aus. `SECURITY.md` veröffentlicht Reaktions-, Triage- und Behebungsziele. | Die CI belegt keine plattformübergreifende Stabilität. Die Richtlinie setzt eine erste Reaktion binnen 48 Stunden, Triage binnen 5 Werktagen und Behebung binnen 30 Kalendertagen nach Bestätigung einer gemeldeten Schwachstelle fest; dies sind Richtlinienziele, keine Messwerte zur tatsächlichen Leistung. |
 
 ### 2. Entwicklungsworkflow (Plan D)
 
