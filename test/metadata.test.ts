@@ -296,8 +296,6 @@ describe("metadata and manifest parity", () => {
     const readme = fs.readFileSync(path.join(repoRoot, "README.md"), "utf-8");
     const readmeDe = fs.readFileSync(path.join(repoRoot, "README_de.md"), "utf-8");
 
-    expect(readme).toContain("213%20passed");
-    expect(readmeDe).toContain("213%20passed");
     expect(readme).toContain("README_de.md");
     expect(readmeDe).toContain("README.md");
     expect(readme).toContain("https://github.com/open-bricks");
@@ -561,7 +559,7 @@ describe("metadata and manifest parity", () => {
 
     expect(notice).toContain("n8n-manager-mcp");
     expect(notice).toContain("Lukas Geiger");
-    expect(notice).toContain("<lukas@open-bricks.org>");
+    expect(notice).toContain("<kontakt@lukas-geiger-ai.de>");
     expect(notice).toContain("ellmos-ai");
     expect(notice).toContain("open-bricks");
     expect(notice).toContain("MIT License");
@@ -608,8 +606,6 @@ describe("metadata and manifest parity", () => {
     expect(readmeEn).toContain("CONTRIBUTING.md");
     expect(readmeDe).toContain("CONTRIBUTING.md");
     expect(llmsTxt).toContain("CONTRIBUTING.md");
-    expect(readmeEn).toContain("Verified-2026--11--15");
-    expect(readmeDe).toContain("Verified-2026--11--15");
     expect(llmsTxt).toContain("Verification (2026-11-15)");
     expect(llmsTxt).toContain("Last-checked: 2026-11-15");
   });
@@ -747,7 +743,6 @@ describe("metadata and manifest parity", () => {
       const doc = fs.readFileSync(path.join(repoRoot, file), "utf-8");
       expect(doc, `${file} missing SDK version ${sdkVer}`).toContain(`\`${sdkVer}\``);
       expect(doc, `${file} missing Vitest version ${vitestVer}`).toContain(`\`${vitestVer}\``);
-      expect(doc, `${file} missing 213 test badge`).toContain("213%20passed");
 
       const seqMatches = [...doc.matchAll(/```mermaid\r?\nsequenceDiagram[\s\S]*?```/g)];
       expect(seqMatches.length, `${file} expected sequenceDiagram block`).toBeGreaterThan(0);

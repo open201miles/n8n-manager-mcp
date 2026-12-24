@@ -7,15 +7,12 @@
 *جزء من عائلة [ellmos-ai](https://github.com/ellmos-ai) والمظلّة [open-bricks](https://github.com/open-bricks).*
 
 [![npm](https://img.shields.io/npm/v/n8n-manager-mcp.svg)](https://www.npmjs.com/package/n8n-manager-mcp)
-[![الاختبارات](https://img.shields.io/badge/Tests-213%20passed-brightgreen.svg)](https://github.com/open201miles/n8n-manager-mcp/actions/workflows/tests.yml)
 [![أدوات MCP](https://img.shields.io/badge/MCP%20Tools-19%20tools-blue.svg)](https://github.com/open201miles/n8n-manager-mcp)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-blue.svg)](https://nodejs.org)
 [![السلامة](https://img.shields.io/badge/Safety-Backups%20%7C%20Audit%20%7C%20Read--Only-success.svg)](SECURITY.md)
-[![الأمان](https://img.shields.io/badge/Security-48h%20SLA%20%7C%20Local--First-blue.svg)](SECURITY.md)
 [![الجهات الخارجية](https://img.shields.io/badge/Third--Party-License%20inventory-success.svg)](THIRD_PARTY_LICENSES.md)
 [![قائمة التبعيات: نص عادي](https://img.shields.io/badge/Dependency%20Inventory-Plain%20Text-success.svg)](THIRD_PARTY_LICENSES.txt)
 [![الإسناد: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
-[![تم التحقق](https://img.shields.io/badge/Verified-2026--11--15-blue.svg)](llms.txt)
 [![آخر تحقق](https://img.shields.io/badge/Last--Checked-2026--11--15-success.svg)](llms.txt)
 [![الترخيص: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![جاهز لنماذج LLM](https://img.shields.io/badge/LLM--Ready-llms.txt-orange.svg)](llms.txt)
@@ -237,17 +234,6 @@ sequenceDiagram
 | **[PERSONA-03] فرق SecOps والامتثال والمخاطر** | ضوابط القراءة فقط، وتسجيل تدقيق محلي اختياري، وملفات نسخ احتياطية محلية | إعداد حدّ للقراءة فقط أو فحص السجلات المحلية؛ تظل نقاط n8n/manager المُعدّة تتلقى الطلبات، وقد تحتوي الملفات المحلية على بيانات تدفقات العمل أو مفاتيح API. | `safe n8n mcp server`, `read-only n8n automation`, `audit log n8n ai integration` |
 | **[PERSONA-04] بُناة المنظومة ومكاملوا الأدوات** | مخططات أدوات MCP وملفات manifests ومصدر TypeScript وأوامر test/smoke | دمج الأدوات المسجلة والتحقق من التغييرات بأوامر test وsmoke في المستودع؛ يعمل CI حاليًا على Ubuntu. | `modelcontextprotocol n8n`, `glama n8n-manager-mcp`, `smithery n8n workflow` |
 
-### استعلامات بحث عالية النية
-
-- `n8n mcp server claude code`
-- `ai assistant n8n workflow management`
-- `local-first n8n mcp stdio`
-- `safe n8n automated workflow mutation`
-- `n8n multi-server workflow sync mcp`
-- `n8n describe nodes offline catalog`
-- `n8n MCP stdio with configured server endpoints`
-- `modelcontextprotocol n8n typescript`
-
 ---
 
 <a id="sec-05"></a>
@@ -268,7 +254,7 @@ sequenceDiagram
 | **مسارات الإدخال والنسخ الاحتياطية** | للحقول الرقمية حدود صريحة؛ وتُنقّى مقاطع مسار النسخ الاحتياطي، وتُستخدم فحوص المسار الحقيقي/symlink في عمليات النسخ الاحتياطي والسرد والاستعادة. | تقتصر هذه الفحوص على تلك المدخلات وعمليات الملفات. ولا تثبت الحماية من جميع حالات traversal أو prototype-pollution أو فشل payload غير السليم. |
 | **سجل manager الاختياري** | تقرأ أداة `n8n_manager_history` من manager المُعدّ عند ضبط `N8N_MCP_MANAGER_URL`، ولا تعود إلى استعلام n8n مباشر إذا تعذّر الوصول إلى manager. | يرسل هذا الخيار طلبًا إلى نقطة manager المُعدّة. |
 | **فهرس العقد غير المتصل** | تسرد `n8n_describe_nodes` أنواع العقد الشائعة وأوصافًا موجزة دون طلب API. | لا تعرض مخططات العقد كاملة أو الخصائص المطلوبة. |
-| **التحقق وسياسة الأمان** | تشغّل GitHub Actions فحوص build وtest وsmoke/package على Ubuntu مع Node.js 20 و22. وتنشر `SECURITY.md` التزامات الاستجابة والتقييم الأولي والمعالجة. | لا يمثل إعداد CI هذا ضمانًا عبر المنصات. المدد الأمنية التزامات سياسة وليست سجلًا لأداء استجابة مرصود. |
+| **التحقق وسياسة الأمان** | تشغّل GitHub Actions فحوص build وtest وsmoke/package على Ubuntu مع Node.js 20 و22. وتنشر `SECURITY.md` أهداف الاستجابة والتقييم الأولي والمعالجة. | لا يمثل إعداد CI هذا ضمانًا عبر المنصات. المدد الأمنية أهداف سياسة وليست سجلًا لأداء استجابة مرصود. |
 
 ---
 
@@ -292,7 +278,7 @@ sequenceDiagram
 | `INV-PRIV-07` | لا يطلب الخادم رفع الصلاحيات. | ترث عملية Node صلاحيات مشغّلها؛ ولم يُنفّذ إسقاط الصلاحيات أو فرض `RunAsInvoker`. |
 | `INV-SEAM-08` | تستخدم `n8n_manager_history` تكامل `N8N_MCP_MANAGER_URL` الاختياري ولا تعود إلى استعلام n8n مباشر عند تعذّر الوصول إلى manager. | عند التفعيل، ترسل الأداة طلبًا إلى نقطة manager المُعدّة. |
 | `INV-NODE-09` | يصف الفهرس المضمّن أنواع العقد الشائعة حسب الفئة. | لا يعيد المخططات كاملة أو الخصائص المطلوبة. |
-| `INV-SLA-10` | تشغّل GitHub Actions فحوص build وtest وsmoke وpackage على Ubuntu مع Node.js 20 و22. وتنشر `SECURITY.md` التزامات الاستجابة والتقييم الأولي والمعالجة. | لا يمثل إعداد CI هذا ضمانًا عبر المنصات. المدد الأمنية التزامات سياسة وليست إثباتًا لأداء الاستجابة الفعلي. |
+| `INV-SLA-10` | تشغّل GitHub Actions فحوص build وtest وsmoke وpackage على Ubuntu مع Node.js 20 و22. وتنشر `SECURITY.md` أهداف الاستجابة والتقييم الأولي والمعالجة. | لا يمثل إعداد CI هذا ضمانًا عبر المنصات. المدد الأمنية أهداف سياسة وليست إثباتًا لأداء الاستجابة الفعلي. |
 
 <a id="sec-07"></a>
 <a id="7-features"></a>
@@ -640,7 +626,7 @@ npm run smoke         # Manual stdio MCP smoke test (requires npm run build firs
 - **مجالات التنفيذ (`INV-LOCAL-01` إلى `INV-SLA-10`)**: نقل stdio ووضع القراءة فقط والنسخ الاحتياطية وسجل التدقيق القابلان للإعداد والتحقق وسياسة الأمان المنشورة؛ راجع النطاق والحدود الموثقة أعلاه.
 - **صلاحيات العملية:** ترث العملية صلاحيات مشغّلها ولا تطلب رفع الصلاحيات.
 - **سير عمل Plan D:** يجري التطوير حصريًا على النسخ المحلية المعتمدة وعلى GitHub `origin/main`.
-- **سياسة الأمان المنشورة:** تُذكر التزامات الاستجابة والتقييم الأولي والمعالجة في `SECURITY.md`؛ وتشمل جهات الاتصال للإفصاح المنسق GitHub Private Vulnerability Reporting.
+- **سياسة الأمان المنشورة:** تُذكر أهداف الاستجابة والتقييم الأولي والمعالجة في `SECURITY.md`؛ وتشمل جهات الاتصال للإفصاح المنسق GitHub Private Vulnerability Reporting.
 
 ## مشاريع ذات صلة
 
@@ -784,10 +770,10 @@ MIT
 
 ### SLA للاستجابة الأمنية والإبلاغ عن الثغرات
 
-كما هو موضح في [SECURITY.md](SECURITY.md)، تتضمن سياسة الأمان المنشورة الالتزامات التالية للاستجابة والتقييم الأولي والمعالجة:
-- **التزام الاستجابة الأولية:** تحدد السياسة المنشورة استجابة أولية خلال **48 ساعة** (`INV-SLA-10`).
-- **التزام التقييم الأولي:** تحدد السياسة المنشورة تقييم الثغرة خلال **5 أيام عمل**.
-- **التزام المعالجة:** تحدد السياسة المنشورة معالجة أمنية منسقة خلال **30 يومًا تقويميًا بعد تأكيد** الثغرة المُبلّغ عنها.
+كما هو موضح في [SECURITY.md](SECURITY.md)، تتضمن سياسة الأمان المنشورة الأهداف التالية للاستجابة والتقييم الأولي والمعالجة:
+- **هدف الاستجابة الأولية:** تحدد السياسة المنشورة استجابة أولية خلال **48 ساعة** (`INV-SLA-10`).
+- **هدف التقييم الأولي:** تحدد السياسة المنشورة تقييم الثغرة خلال **5 أيام عمل**.
+- **هدف المعالجة:** تحدد السياسة المنشورة معالجة أمنية منسقة خلال **30 يومًا تقويميًا بعد تأكيد** الثغرة المُبلّغ عنها.
 - **GitHub Private Vulnerability Reporting / SECURITY.md:** no monitored mailbox; see `SECURITY.md` (GitHub Private Vulnerability Reporting, detail-free fallback).
 
-هذه التزامات سياسة؛ ولا يعرض هذا المستند قياسات لأداء الاستجابة الفعلي.
+هذه أهداف سياسة؛ ولا يعرض هذا المستند قياسات لأداء الاستجابة الفعلي.

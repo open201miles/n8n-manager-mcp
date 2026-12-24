@@ -7,15 +7,12 @@
 *[ellmos-ai](https://github.com/ellmos-ai) परिवार और [open-bricks](https://github.com/open-bricks) समेकित परियोजना का हिस्सा।*
 
 [![npm](https://img.shields.io/npm/v/n8n-manager-mcp.svg)](https://www.npmjs.com/package/n8n-manager-mcp)
-[![परीक्षण](https://img.shields.io/badge/Tests-213%20passed-brightgreen.svg)](https://github.com/open201miles/n8n-manager-mcp/actions/workflows/tests.yml)
 [![MCP उपकरण](https://img.shields.io/badge/MCP%20Tools-19%20tools-blue.svg)](https://github.com/open201miles/n8n-manager-mcp)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-blue.svg)](https://nodejs.org)
 [![सुरक्षा](https://img.shields.io/badge/Safety-Backups%20%7C%20Audit%20%7C%20Read--Only-success.svg)](SECURITY.md)
-[![सुरक्षा नीति](https://img.shields.io/badge/Security-48h%20SLA%20%7C%20Local--First-blue.svg)](SECURITY.md)
 [![तृतीय-पक्ष](https://img.shields.io/badge/Third--Party-License%20inventory-success.svg)](THIRD_PARTY_LICENSES.md)
 [![निर्भरता सूची: सादा पाठ](https://img.shields.io/badge/Dependency%20Inventory-Plain%20Text-success.svg)](THIRD_PARTY_LICENSES.txt)
 [![श्रेय: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
-[![सत्यापित](https://img.shields.io/badge/Verified-2026--11--15-blue.svg)](llms.txt)
 [![अंतिम जाँच](https://img.shields.io/badge/Last--Checked-2026--11--15-success.svg)](llms.txt)
 [![लाइसेंस: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![LLM के लिए तैयार](https://img.shields.io/badge/LLM--Ready-llms.txt-orange.svg)](llms.txt)
@@ -236,17 +233,6 @@ sequenceDiagram
 | **[PERSONA-02] DevOps और बहु-परिवेश इंजीनियर** | अलग प्रोफ़ाइल और कॉन्फ़िगर किए गए n8n इंस्टेंस के बीच वर्कफ़्लो निर्यात/आयात | कॉन्फ़िगर किए गए सर्वरों के बीच वर्कफ़्लो ले जाएं; आयात नया वर्कफ़्लो बनाता है और आयात-पूर्व बैकअप नहीं बनाता। | `n8n multi-server mcp`, `sync n8n workflows staging prod`, `n8n workflow export import mcp` |
 | **[PERSONA-03] SecOps, अनुपालन और जोखिम टीमें** | केवल-पठन नियंत्रण, वैकल्पिक स्थानीय ऑडिट लॉगिंग और स्थानीय बैकअप फ़ाइलें | केवल-पठन सीमा कॉन्फ़िगर करें या स्थानीय रिकॉर्ड देखें; कॉन्फ़िगर किए गए n8n/manager endpoints को अनुरोध फिर भी भेजे जाते हैं और स्थानीय फ़ाइलों में वर्कफ़्लो डेटा या API कुंजियां हो सकती हैं। | `safe n8n mcp server`, `read-only n8n automation`, `audit log n8n ai integration` |
 | **[PERSONA-04] इकोसिस्टम निर्माता और टूल इंटीग्रेटर** | MCP टूल schema, manifest, TypeScript स्रोत और test/smoke कमांड | पंजीकृत टूल एकीकृत करें और repo के test तथा smoke कमांड से बदलाव सत्यापित करें; वर्तमान CI Ubuntu पर चलता है। | `modelcontextprotocol n8n`, `glama n8n-manager-mcp`, `smithery n8n workflow` |
-
-### उच्च-इरादे वाली खोज क्वेरी
-
-- `n8n mcp server claude code`
-- `ai assistant n8n workflow management`
-- `local-first n8n mcp stdio`
-- `safe n8n automated workflow mutation`
-- `n8n multi-server workflow sync mcp`
-- `n8n describe nodes offline catalog`
-- `n8n MCP stdio with configured server endpoints`
-- `modelcontextprotocol n8n typescript`
 
 ---
 
@@ -640,7 +626,7 @@ npm run smoke         # Manual stdio MCP smoke test (requires npm run build firs
 - **कार्यान्वयन क्षेत्र (`INV-LOCAL-01` से `INV-SLA-10`)**: stdio परिवहन, केवल-पठन मोड, कॉन्फ़िगर करने योग्य बैकअप और ऑडिट लॉगिंग, सत्यापन तथा प्रकाशित सुरक्षा नीति; दर्ज दायरा और सीमाएं ऊपर देखें।
 - **प्रोसेस अधिकार:** प्रोसेस अपने launcher के अधिकार विरासत में लेती है और अधिकार-वृद्धि का अनुरोध नहीं करती।
 - **Plan D कार्यप्रवाह:** विकास केवल मानक स्थानीय clones और GitHub `origin/main` के आधार पर किया जाता है।
-- **प्रकाशित सुरक्षा नीति:** प्रतिक्रिया, प्रारंभिक मूल्यांकन और सुधार के समयबद्ध वचन `SECURITY.md` में दिए गए हैं; समन्वित प्रकटीकरण संपर्कों में GitHub Private Vulnerability Reporting शामिल हैं।
+- **प्रकाशित सुरक्षा नीति:** प्रतिक्रिया, प्रारंभिक मूल्यांकन और सुधार के समयबद्ध लक्ष्य `SECURITY.md` में दिए गए हैं; समन्वित प्रकटीकरण संपर्कों में GitHub Private Vulnerability Reporting शामिल हैं।
 
 ## संबंधित परियोजनाएं
 
@@ -784,10 +770,10 @@ MIT
 
 ### सुरक्षा प्रतिक्रिया SLA और भेद्यता रिपोर्टिंग
 
-[SECURITY.md](SECURITY.md) में बताई गई प्रकाशित सुरक्षा नीति ये प्रतिक्रिया, प्रारंभिक मूल्यांकन और सुधार के वचन देती है:
-- **प्रारंभिक प्रतिक्रिया का वचन:** प्रकाशित नीति **48 घंटे** के भीतर प्रारंभिक प्रतिक्रिया निर्धारित करती है (`INV-SLA-10`)।
-- **प्रारंभिक मूल्यांकन का वचन:** प्रकाशित नीति **5 कार्यदिवस** के भीतर भेद्यता आकलन निर्धारित करती है।
-- **सुधार का वचन:** प्रकाशित नीति, रिपोर्ट की गई भेद्यता की पुष्टि के बाद **30 कैलेंडर दिनों के भीतर** समन्वित सुरक्षा सुधार निर्धारित करती है।
+[SECURITY.md](SECURITY.md) में बताई गई प्रकाशित सुरक्षा नीति ये प्रतिक्रिया, प्रारंभिक मूल्यांकन और सुधार के लक्ष्य निर्धारित करती है:
+- **प्रारंभिक प्रतिक्रिया का लक्ष्य:** प्रकाशित नीति **48 घंटे** के भीतर प्रारंभिक प्रतिक्रिया निर्धारित करती है (`INV-SLA-10`)।
+- **प्रारंभिक मूल्यांकन का लक्ष्य:** प्रकाशित नीति **5 कार्यदिवस** के भीतर भेद्यता आकलन निर्धारित करती है।
+- **सुधार का लक्ष्य:** प्रकाशित नीति, रिपोर्ट की गई भेद्यता की पुष्टि के बाद **30 कैलेंडर दिनों के भीतर** समन्वित सुरक्षा सुधार निर्धारित करती है।
 - **GitHub Private Vulnerability Reporting / SECURITY.md:** no monitored mailbox; see `SECURITY.md` (GitHub Private Vulnerability Reporting, detail-free fallback).
 
-ये नीति के वचन हैं; यह दस्तावेज़ मापा गया प्रतिक्रिया प्रदर्शन रिपोर्ट नहीं करता।
+ये नीति के लक्ष्य हैं; यह दस्तावेज़ मापा गया प्रतिक्रिया प्रदर्शन रिपोर्ट नहीं करता।

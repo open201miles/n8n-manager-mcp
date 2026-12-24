@@ -7,15 +7,12 @@
 *[ellmos-ai](https://github.com/ellmos-ai) পরিবার এবং [open-bricks](https://github.com/open-bricks) ছাতার অংশ।*
 
 [![npm](https://img.shields.io/npm/v/n8n-manager-mcp.svg)](https://www.npmjs.com/package/n8n-manager-mcp)
-[![পরীক্ষা](https://img.shields.io/badge/Tests-213%20passed-brightgreen.svg)](https://github.com/open201miles/n8n-manager-mcp/actions/workflows/tests.yml)
 [![MCP টুল](https://img.shields.io/badge/MCP%20Tools-19%20tools-blue.svg)](https://github.com/open201miles/n8n-manager-mcp)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-blue.svg)](https://nodejs.org)
 [![নিরাপত্তা](https://img.shields.io/badge/Safety-Backups%20%7C%20Audit%20%7C%20Read--Only-success.svg)](SECURITY.md)
-[![সুরক্ষা](https://img.shields.io/badge/Security-48h%20SLA%20%7C%20Local--First-blue.svg)](SECURITY.md)
 [![তৃতীয় পক্ষ](https://img.shields.io/badge/Third--Party-License%20inventory-success.svg)](THIRD_PARTY_LICENSES.md)
 [![নির্ভরতার তালিকা: সাধারণ পাঠ্য](https://img.shields.io/badge/Dependency%20Inventory-Plain%20Text-success.svg)](THIRD_PARTY_LICENSES.txt)
 [![স্বীকৃতি: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
-[![যাচাইকৃত](https://img.shields.io/badge/Verified-2026--11--15-blue.svg)](llms.txt)
 [![সর্বশেষ পরীক্ষা](https://img.shields.io/badge/Last--Checked-2026--11--15-success.svg)](llms.txt)
 [![লাইসেন্স: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![LLM-এর জন্য প্রস্তুত](https://img.shields.io/badge/LLM--Ready-llms.txt-orange.svg)](llms.txt)
@@ -237,17 +234,6 @@ sequenceDiagram
 | **[PERSONA-03] SecOps, নিয়মপালন ও ঝুঁকি দল** | শুধু-পঠন নিয়ন্ত্রণ, ঐচ্ছিক স্থানীয় অডিট লগ রাখা এবং স্থানীয় ব্যাকআপ ফাইল | শুধু-পঠন সীমা কনফিগার বা স্থানীয় রেকর্ড পরীক্ষা; কনফিগার করা n8n/ম্যানেজার এন্ডপয়েন্টে অনুরোধ তবুও যায়, আর স্থানীয় ফাইলে ওয়ার্কফ্লো ডেটা বা API কী থাকতে পারে। | `safe n8n mcp server`, `read-only n8n automation`, `audit log n8n ai integration` |
 | **[PERSONA-04] ইকোসিস্টেম নির্মাতা ও টুল সমন্বয়কারী** | MCP টুল স্কিমা, ম্যানিফেস্ট, TypeScript উৎস এবং পরীক্ষা/স্মোক কমান্ড | নিবন্ধিত টুল সংযুক্ত করুন এবং রিপোজিটরির পরীক্ষা ও স্মোক কমান্ড দিয়ে পরিবর্তন যাচাই করুন; CI বর্তমানে Ubuntu-তে চলে। | `modelcontextprotocol n8n`, `glama n8n-manager-mcp`, `smithery n8n workflow` |
 
-### উচ্চ-উদ্দেশ্যপূর্ণ অনুসন্ধান কোয়েরি
-
-- `n8n mcp server claude code`
-- `ai assistant n8n workflow management`
-- `local-first n8n mcp stdio`
-- `safe n8n automated workflow mutation`
-- `n8n multi-server workflow sync mcp`
-- `n8n describe nodes offline catalog`
-- `n8n MCP stdio with configured server endpoints`
-- `modelcontextprotocol n8n typescript`
-
 ---
 
 <a id="sec-05"></a>
@@ -268,7 +254,7 @@ sequenceDiagram
 | **ইনপুট ও ব্যাকআপ পাথ** | সংখ্যাসূচক ক্ষেত্রের নির্দিষ্ট সীমা আছে; ব্যাকআপ পাথের অংশ পরিষ্কার করা হয় এবং ব্যাকআপ, তালিকা ও পুনরুদ্ধার অপারেশনে বাস্তব-পাথ/সিমলিংক পরীক্ষা হয়। | এই পরীক্ষা ওই ইনপুট ও ফাইল অপারেশনের মধ্যেই সীমাবদ্ধ। এগুলো সব পাথ-অতিক্রম, প্রোটোটাইপ দূষণ বা ত্রুটিপূর্ণ পেলোড ব্যর্থতা থেকে সুরক্ষা প্রমাণ করে না। |
 | **ঐচ্ছিক ম্যানেজার ইতিহাস** | `n8n_manager_history` কনফিগার করা ম্যানেজার থেকে পড়ে যখন `N8N_MCP_MANAGER_URL` সেট থাকে; ম্যানেজারে পৌঁছানো না গেলে সরাসরি n8n-এ কোয়েরি পাঠানোর বিকল্প পথে যায় না। | এই বিকল্প কনফিগার করা ম্যানেজার এন্ডপয়েন্টে অনুরোধ পাঠায়। |
 | **অফলাইন নোড ক্যাটালগ** | `n8n_describe_nodes` API অনুরোধ ছাড়াই সাধারণ নোড ধরন ও সংক্ষিপ্ত বিবরণ তালিকাভুক্ত করে। | সম্পূর্ণ নোড স্কিমা বা আবশ্যক বৈশিষ্ট্য দেয় না। |
-| **যাচাই ও নিরাপত্তা নীতি** | GitHub Actions Ubuntu-তে Node.js 20 ও 22 দিয়ে বিল্ড, পরীক্ষা, স্মোক/প্যাকেজ পরীক্ষা চালায়। `SECURITY.md` উত্তর, প্রাথমিক মূল্যায়ন ও প্রতিকারের অঙ্গীকার প্রকাশ করে। | এই CI কনফিগারেশন সব প্ল্যাটফর্মের নিশ্চয়তা নয়। নিরাপত্তা সময়সীমা নীতিগত অঙ্গীকার, মাপা সাড়া দেওয়ার কার্যক্ষমতার রেকর্ড নয়। |
+| **যাচাই ও নিরাপত্তা নীতি** | GitHub Actions Ubuntu-তে Node.js 20 ও 22 দিয়ে বিল্ড, পরীক্ষা, স্মোক/প্যাকেজ পরীক্ষা চালায়। `SECURITY.md` উত্তর, প্রাথমিক মূল্যায়ন ও প্রতিকারের লক্ষ্য প্রকাশ করে। | এই CI কনফিগারেশন সব প্ল্যাটফর্মের নিশ্চয়তা নয়। নিরাপত্তা সময়সীমা নীতিগত লক্ষ্য, মাপা সাড়া দেওয়ার কার্যক্ষমতার রেকর্ড নয়। |
 
 ---
 
@@ -292,7 +278,7 @@ sequenceDiagram
 | `INV-PRIV-07` | সার্ভার অধিকার বৃদ্ধি চায় না। | Node.js প্রসেস তার লঞ্চারের অধিকার পায়; অধিকার কমানো বা `RunAsInvoker` প্রয়োগ বাস্তবায়িত নয়। |
 | `INV-SEAM-08` | `n8n_manager_history` ঐচ্ছিক `N8N_MCP_MANAGER_URL` ইন্টিগ্রেশন ব্যবহার করে এবং ম্যানেজারে পৌঁছানো না গেলে সরাসরি n8n-এ কোয়েরি পাঠানোর বিকল্প পথে যায় না। | চালু থাকলে এটি কনফিগার করা ম্যানেজার এন্ডপয়েন্টে অনুরোধ পাঠায়। |
 | `INV-NODE-09` | অন্তর্ভুক্ত ক্যাটালগ শ্রেণি অনুযায়ী সাধারণ নোড ধরন বর্ণনা করে। | এটি সম্পূর্ণ স্কিমা বা আবশ্যক বৈশিষ্ট্য ফেরত দেয় না। |
-| `INV-SLA-10` | GitHub Actions Ubuntu-তে Node.js 20 ও 22 দিয়ে বিল্ড, পরীক্ষা, স্মোক ও প্যাকেজ পরীক্ষা চালায়। `SECURITY.md` উত্তর, প্রাথমিক মূল্যায়ন ও প্রতিকারের অঙ্গীকার প্রকাশ করে। | এই CI কনফিগারেশন সব প্ল্যাটফর্মের নিশ্চয়তা নয়। নিরাপত্তা সময়সীমা নীতিগত অঙ্গীকার, প্রকৃত সাড়া দেওয়ার কার্যক্ষমতার প্রমাণ নয়। |
+| `INV-SLA-10` | GitHub Actions Ubuntu-তে Node.js 20 ও 22 দিয়ে বিল্ড, পরীক্ষা, স্মোক ও প্যাকেজ পরীক্ষা চালায়। `SECURITY.md` উত্তর, প্রাথমিক মূল্যায়ন ও প্রতিকারের লক্ষ্য প্রকাশ করে। | এই CI কনফিগারেশন সব প্ল্যাটফর্মের নিশ্চয়তা নয়। নিরাপত্তা সময়সীমা নীতিগত লক্ষ্য, প্রকৃত সাড়া দেওয়ার কার্যক্ষমতার প্রমাণ নয়। |
 
 <a id="sec-07"></a>
 <a id="7-features"></a>
@@ -640,7 +626,7 @@ npm run smoke         # Manual stdio MCP smoke test (requires npm run build firs
 - **বাস্তবায়নের ক্ষেত্র (`INV-LOCAL-01` থেকে `INV-SLA-10`)**: stdio পরিবহন, শুধু-পঠন মোড, কনফিগারযোগ্য ব্যাকআপ ও অডিট লগ রাখা, যাচাই এবং প্রকাশিত নিরাপত্তা নীতি; নথিভুক্ত পরিধি ও সীমা উপরে দেখুন।
 - **প্রসেসের অধিকার:** প্রসেস তার লঞ্চারের অধিকার পায় এবং অধিকার বৃদ্ধি চায় না।
 - **Plan D ওয়ার্কফ্লো:** উন্নয়ন শুধু ক্যানোনিক্যাল স্থানীয় ক্লোন এবং GitHub `origin/main`-এর ভিত্তিতে হয়।
-- **প্রকাশিত নিরাপত্তা নীতি:** উত্তর, প্রাথমিক মূল্যায়ন ও প্রতিকারের অঙ্গীকার `SECURITY.md`-এ আছে; সমন্বিত প্রকাশ যোগাযোগের মধ্যে GitHub Private Vulnerability Reporting রয়েছে।
+- **প্রকাশিত নিরাপত্তা নীতি:** উত্তর, প্রাথমিক মূল্যায়ন ও প্রতিকারের লক্ষ্য `SECURITY.md`-এ আছে; সমন্বিত প্রকাশ যোগাযোগের মধ্যে GitHub Private Vulnerability Reporting রয়েছে।
 
 ## সংশ্লিষ্ট প্রকল্প
 
@@ -784,10 +770,10 @@ MIT
 
 ### নিরাপত্তা প্রতিক্রিয়া SLA ও দুর্বলতা প্রতিবেদন
 
-[SECURITY.md](SECURITY.md)-এ বলা হয়েছে, প্রকাশিত নিরাপত্তা নীতি উত্তর, প্রাথমিক মূল্যায়ন ও প্রতিকারের এই অঙ্গীকার দেয়:
-- **প্রাথমিক প্রতিক্রিয়ার অঙ্গীকার:** প্রকাশিত নীতি **48 ঘণ্টার** মধ্যে প্রাথমিক প্রতিক্রিয়া নির্ধারণ করে (`INV-SLA-10`)।
-- **প্রাথমিক মূল্যায়নের অঙ্গীকার:** প্রকাশিত নীতি **5 কর্মদিবসের** মধ্যে দুর্বলতা মূল্যায়ন নির্ধারণ করে।
-- **প্রতিকারের অঙ্গীকার:** রিপোর্ট করা দুর্বলতা নিশ্চিত হওয়ার **পর 30 পঞ্জিকা দিনের মধ্যে** সমন্বিত নিরাপত্তা প্রতিকার প্রকাশিত নীতিতে নির্ধারিত।
+[SECURITY.md](SECURITY.md)-এ বলা হয়েছে, প্রকাশিত নিরাপত্তা নীতি উত্তর, প্রাথমিক মূল্যায়ন ও প্রতিকারের এই লক্ষ্য নির্ধারণ করে:
+- **প্রাথমিক প্রতিক্রিয়ার লক্ষ্য:** প্রকাশিত নীতি **48 ঘণ্টার** মধ্যে প্রাথমিক প্রতিক্রিয়া নির্ধারণ করে (`INV-SLA-10`)।
+- **প্রাথমিক মূল্যায়নের লক্ষ্য:** প্রকাশিত নীতি **5 কর্মদিবসের** মধ্যে দুর্বলতা মূল্যায়ন নির্ধারণ করে।
+- **প্রতিকারের লক্ষ্য:** রিপোর্ট করা দুর্বলতা নিশ্চিত হওয়ার **পর 30 পঞ্জিকা দিনের মধ্যে** সমন্বিত নিরাপত্তা প্রতিকার প্রকাশিত নীতিতে নির্ধারিত।
 - **GitHub Private Vulnerability Reporting / SECURITY.md:** no monitored mailbox; see `SECURITY.md` (GitHub Private Vulnerability Reporting, detail-free fallback).
 
-এগুলো নীতিগত অঙ্গীকার; এই নথি মাপা সাড়া দেওয়ার কার্যক্ষমতা জানায় না।
+এগুলো নীতিগত লক্ষ্য; এই নথি মাপা সাড়া দেওয়ার কার্যক্ষমতা জানায় না।

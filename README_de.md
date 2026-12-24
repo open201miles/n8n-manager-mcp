@@ -7,15 +7,12 @@
 *Teil der [ellmos-ai](https://github.com/ellmos-ai)-Familie und des [open-bricks](https://github.com/open-bricks)-Dachverbunds.*
 
 [![npm](https://img.shields.io/npm/v/n8n-manager-mcp.svg)](https://www.npmjs.com/package/n8n-manager-mcp)
-[![Tests](https://img.shields.io/badge/Tests-213%20passed-brightgreen.svg)](https://github.com/open201miles/n8n-manager-mcp/actions/workflows/tests.yml)
 [![MCP Tools](https://img.shields.io/badge/MCP%20Tools-19%20tools-blue.svg)](https://github.com/open201miles/n8n-manager-mcp)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-blue.svg)](https://nodejs.org)
 [![Sicherheit](https://img.shields.io/badge/Sicherheit-Backups%20%7C%20Audit%20%7C%20Read--Only-success.svg)](SECURITY.md)
-[![Security](https://img.shields.io/badge/Security-48h%20SLA%20%7C%20Local--First-blue.svg)](SECURITY.md)
 [![Drittanbieter](https://img.shields.io/badge/Drittanbieter-Lizenzinventar-success.svg)](THIRD_PARTY_LICENSES.md)
 [![Dependency Inventory: Plain Text](https://img.shields.io/badge/Dependency%20Inventory-Plain%20Text-success.svg)](THIRD_PARTY_LICENSES.txt)
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
-[![Verified](https://img.shields.io/badge/Verified-2026--11--15-blue.svg)](llms.txt)
 [![Last-Checked](https://img.shields.io/badge/Last--Checked-2026--11--15-success.svg)](llms.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![LLM Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-orange.svg)](llms.txt)
@@ -230,23 +227,12 @@ sequenceDiagram
 <a id="target-personas--discoverability"></a>
 ## Zielgruppen & Auffindbarkeit
 
-| Zielgruppe / Persona | Typische Anforderungen | Beispielaufgabe und Grenze | Zentrale Suchbegriffe |
-| :--- | :--- | :--- | :--- |
-| **[PERSONA-01] Autonome KI-Agenten & Schwärme** | MCP-Workflow-Werkzeuge, klare Ergebnisse und ein Offline-Katalog gängiger Node-Namen | Workflows auf einem ausgewählten Server prüfen oder verwalten; Backups entstehen vor unterstützten Mutationen nur bei aktivierter Backup-Funktion. | `n8n mcp server`, `ai agent n8n workflow management`, `claude code n8n automation` |
-| **[PERSONA-02] DevOps & Multi-Environment-Architekten** | Getrennte Serverprofile und Workflow-Export/-Import zwischen konfigurierten n8n-Instanzen | Workflows zwischen konfigurierten Servern übertragen; Import erstellt einen neuen Workflow ohne vorheriges Backup. | `n8n multi-server mcp`, `sync n8n workflows staging prod`, `n8n workflow export import mcp` |
-| **[PERSONA-03] SecOps, Compliance & Risikoteams** | Read-Only-Steuerung, optionales lokales Audit-Log und lokale Backup-Dateien | Read-Only-Obergrenze setzen oder lokale Einträge prüfen; konfigurierte n8n-/Manager-Endpunkte erhalten weiterhin Anfragen, lokale Dateien können Workflow-Daten oder API-Keys enthalten. | `safe n8n mcp server`, `read-only n8n automation`, `audit log n8n ai integration` |
-| **[PERSONA-04] Ökosystem-Entwickler & Tool-Integratoren** | MCP-Werkzeugschemas, Manifeste, TypeScript-Quelltext und Test-/Smoke-Befehle | Werkzeuge integrieren und Änderungen mit Test- und Smoke-Befehlen prüfen; die CI läuft derzeit auf Ubuntu. | `modelcontextprotocol n8n`, `glama n8n-manager-mcp`, `smithery n8n workflow` |
-
-### Suchbegriffe mit hoher Absicht (High-Intent SEO)
-
-- `n8n mcp server ki assistenten`
-- `claude code n8n workflow steuerung`
-- `lokaler n8n mcp stdio transport`
-- `sichere n8n workflow mutation mit backup`
-- `n8n multi-server synchronisation mcp`
-- `n8n offline node katalog ai agents`
-- `n8n MCP stdio mit konfigurierten Server-Endpunkten`
-- `modelcontextprotocol n8n typescript integration`
+| Zielgruppe / Persona | Typische Anforderungen | Beispielaufgabe und Grenze |
+| :--- | :--- | :--- |
+| **[PERSONA-01] Autonome KI-Agenten & Schwärme** | MCP-Workflow-Werkzeuge, klare Ergebnisse und ein Offline-Katalog gängiger Node-Namen | Workflows auf einem ausgewählten Server prüfen oder verwalten; Backups entstehen vor unterstützten Mutationen nur bei aktivierter Backup-Funktion. |
+| **[PERSONA-02] DevOps & Multi-Environment-Architekten** | Getrennte Serverprofile und Workflow-Export/-Import zwischen konfigurierten n8n-Instanzen | Workflows zwischen konfigurierten Servern übertragen; Import erstellt einen neuen Workflow ohne vorheriges Backup. |
+| **[PERSONA-03] SecOps, Compliance & Risikoteams** | Read-Only-Steuerung, optionales lokales Audit-Log und lokale Backup-Dateien | Read-Only-Obergrenze setzen oder lokale Einträge prüfen; konfigurierte n8n-/Manager-Endpunkte erhalten weiterhin Anfragen, lokale Dateien können Workflow-Daten oder API-Keys enthalten. |
+| **[PERSONA-04] Ökosystem-Entwickler & Tool-Integratoren** | MCP-Werkzeugschemas, Manifeste, TypeScript-Quelltext und Test-/Smoke-Befehle | Werkzeuge integrieren und Änderungen mit Test- und Smoke-Befehlen prüfen; die CI läuft derzeit auf Ubuntu. |
 
 ---
 
@@ -268,7 +254,7 @@ sequenceDiagram
 | **Eingaben und Backup-Pfade** | Numerische Eingaben haben feste Grenzen; Backup-Pfadsegmente werden bereinigt und bei Backup-, Listen- und Restore-Operationen mit Realpath-/Symlink-Prüfungen behandelt. | Diese Prüfungen gelten für die genannten Eingaben und Dateioperationen. Sie begründen keine allgemeine Immunität gegen Traversal, Prototype-Pollution oder Fehler durch fehlerhafte Payloads. |
 | **Optionale Manager-Historie** | `n8n_manager_history` liest bei gesetztem `N8N_MCP_MANAGER_URL` aus dem konfigurierten Manager und weicht bei Unerreichbarkeit nicht auf direkte n8n-Abfragen aus. | Bei Aktivierung sendet die Funktion eine Anfrage an den konfigurierten Manager-Endpunkt. |
 | **Offline-Node-Katalog** | `n8n_describe_nodes` listet gängige Node-Typen und Kurzbeschreibungen ohne API-Anfrage. | Vollständige Node-Schemas oder Pflichtparameter liefert der Katalog nicht. |
-| **Verifikation und Sicherheitsrichtlinie** | GitHub Actions führt Build-, Test-, Smoke- und Paketprüfungen auf Ubuntu mit Node.js 20 und 22 aus. `SECURITY.md` enthält Reaktions-, Triage- und Behebungszusagen. | Diese CI-Konfiguration belegt keine plattformübergreifende Stabilität. Die Sicherheitsfristen sind Richtlinienzusagen, kein Nachweis der tatsächlich gemessenen Reaktionsleistung. |
+| **Verifikation und Sicherheitsrichtlinie** | GitHub Actions führt Build-, Test-, Smoke- und Paketprüfungen auf Ubuntu mit Node.js 20 und 22 aus. `SECURITY.md` enthält Reaktions-, Triage- und Behebungsziele. | Diese CI-Konfiguration belegt keine plattformübergreifende Stabilität. Die Sicherheitsfristen sind Richtlinienziele, kein Nachweis der tatsächlich gemessenen Reaktionsleistung. |
 
 ---
 
@@ -292,7 +278,7 @@ Diese Referenz-IDs gruppieren Implementierungsbereiche; sie sind keine externen 
 | `INV-PRIV-07` | Der Server fordert keine Rechteerhöhung an. | Der Node-Prozess erbt die Rechte des startenden Prozesses; ein Rechteabbau oder eine `RunAsInvoker`-Erzwingung ist nicht implementiert. |
 | `INV-SEAM-08` | `n8n_manager_history` nutzt die optionale Integration über `N8N_MCP_MANAGER_URL` und fragt bei Nichterreichbarkeit des Managers nicht direkt n8n ab. | Bei Aktivierung wird eine Anfrage an den konfigurierten Manager-Endpunkt gesendet. |
 | `INV-NODE-09` | Der gebündelte Katalog beschreibt gängige Node-Typen nach Kategorien. | Vollständige Schemas oder Pflichtparameter werden nicht zurückgegeben. |
-| `INV-SLA-10` | GitHub Actions führt Build-, Test-, Smoke- und Paketprüfungen auf Ubuntu mit Node.js 20 und 22 aus. `SECURITY.md` enthält Reaktions-, Triage- und Behebungszusagen. | Diese CI-Konfiguration belegt keine plattformübergreifende Absicherung. Die Sicherheitsfristen sind Richtlinienzusagen, kein Nachweis tatsächlicher Reaktionsleistung. |
+| `INV-SLA-10` | GitHub Actions führt Build-, Test-, Smoke- und Paketprüfungen auf Ubuntu mit Node.js 20 und 22 aus. `SECURITY.md` enthält Reaktions-, Triage- und Behebungsziele. | Diese CI-Konfiguration belegt keine plattformübergreifende Absicherung. Die Sicherheitsfristen sind Richtlinienziele, kein Nachweis tatsächlicher Reaktionsleistung. |
 
 <a id="sec-07"></a>
 <a id="7-funktionen"></a>
@@ -656,7 +642,7 @@ Beiträge sind herzlich willkommen! Bitte beachte die Richtlinien in [CONTRIBUTI
 - **Implementierungsbereiche (`INV-LOCAL-01` bis `INV-SLA-10`)**: stdio-Transport, Read-Only-Modus, konfigurierbare Backups und Audit-Logs, Validierung und veröffentlichte Sicherheitsrichtlinie; Grenzen siehe oben.
 - **Prozessrechte:** Der Prozess erbt die Rechte seines Startprozesses und fordert keine Erhöhung an.
 - **Plan D Workflow**: Entwicklung ausschließlich im kanonischen lokalen Klon (`C:\_Local_DEV\repos\n8n-manager-mcp`) und GitHub `origin/main`.
-- **Veröffentlichte Sicherheitsrichtlinie:** Reaktions-, Triage- und Behebungszusagen stehen in `SECURITY.md`; Meldeweg ist GitHub Private Vulnerability Reporting (detailfreier Ausweichweg in `SECURITY.md`; kein überwachtes Postfach).
+- **Veröffentlichte Sicherheitsrichtlinie:** Reaktions-, Triage- und Behebungsziele stehen in `SECURITY.md`; Meldeweg ist GitHub Private Vulnerability Reporting (detailfreier Ausweichweg in `SECURITY.md`; kein überwachtes Postfach).
 
 ---
 
@@ -803,10 +789,10 @@ This project is an unpaid open-source donation under the MIT License. Liability 
 
 ### Sicherheits-Reaktions-SLA & Meldewege
 
-Gemäß der veröffentlichten Sicherheitsrichtlinie in [SECURITY.md](SECURITY.md) gelten folgende Reaktions-, Triage- und Behebungszusagen:
-- **Erstreaktions-Zusage:** Die veröffentlichte Richtlinie setzt eine erste Reaktion innerhalb von **48 Stunden** (`INV-SLA-10`).
-- **Triage-Zusage:** Die veröffentlichte Richtlinie setzt eine Schwachstellenbewertung innerhalb von **5 Werktagen**.
-- **Behebungs-Zusage:** Die veröffentlichte Richtlinie setzt eine koordinierte Behebung innerhalb von **30 Kalendertagen nach Bestätigung** einer gemeldeten Schwachstelle.
+Gemäß der veröffentlichten Sicherheitsrichtlinie in [SECURITY.md](SECURITY.md) gelten folgende Reaktions-, Triage- und Behebungsziele:
+- **Erstreaktions-Zielfrist:** Die veröffentlichte Richtlinie setzt eine erste Reaktion innerhalb von **48 Stunden** (`INV-SLA-10`).
+- **Triage-Zielfrist:** Die veröffentlichte Richtlinie setzt eine Schwachstellenbewertung innerhalb von **5 Werktagen**.
+- **Behebungs-Ziel:** Die veröffentlichte Richtlinie setzt eine koordinierte Behebung innerhalb von **30 Kalendertagen nach Bestätigung** einer gemeldeten Schwachstelle.
 - **Direkte Kontaktstellen:** keine per E-Mail (kein überwachtes Postfach); GitHub Private Vulnerability Reporting oder den detailfreien Ausweichweg aus `SECURITY.md` nutzen.
 
-Dies sind Richtlinienzusagen; dieses Dokument enthält keine Messwerte zur tatsächlich erreichten Reaktionsleistung.
+Dies sind Richtlinienziele; dieses Dokument enthält keine Messwerte zur tatsächlich erreichten Reaktionsleistung.

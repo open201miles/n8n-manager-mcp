@@ -7,15 +7,12 @@
 *Fait partie de la famille [ellmos-ai](https://github.com/ellmos-ai) et du projet fédérateur [open-bricks](https://github.com/open-bricks).*
 
 [![npm](https://img.shields.io/npm/v/n8n-manager-mcp.svg)](https://www.npmjs.com/package/n8n-manager-mcp)
-[![Tests](https://img.shields.io/badge/Tests-213%20passed-brightgreen.svg)](https://github.com/open201miles/n8n-manager-mcp/actions/workflows/tests.yml)
 [![Outils MCP](https://img.shields.io/badge/MCP%20Tools-19%20tools-blue.svg)](https://github.com/open201miles/n8n-manager-mcp)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-blue.svg)](https://nodejs.org)
 [![Sécurité](https://img.shields.io/badge/Safety-Backups%20%7C%20Audit%20%7C%20Read--Only-success.svg)](SECURITY.md)
-[![Protection](https://img.shields.io/badge/Security-48h%20SLA%20%7C%20Local--First-blue.svg)](SECURITY.md)
 [![Tiers](https://img.shields.io/badge/Third--Party-License%20inventory-success.svg)](THIRD_PARTY_LICENSES.md)
 [![Inventaire des dépendances : texte brut](https://img.shields.io/badge/Dependency%20Inventory-Plain%20Text-success.svg)](THIRD_PARTY_LICENSES.txt)
 [![Attribution : NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
-[![Vérifié](https://img.shields.io/badge/Verified-2026--11--15-blue.svg)](llms.txt)
 [![Dernière vérification](https://img.shields.io/badge/Last--Checked-2026--11--15-success.svg)](llms.txt)
 [![Licence : MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Compatible LLM](https://img.shields.io/badge/LLM--Ready-llms.txt-orange.svg)](llms.txt)
@@ -237,17 +234,6 @@ sequenceDiagram
 | **[PERSONA-03] Équipes SecOps, conformité et gestion des risques** | Contrôles en lecture seule, journal d’audit local facultatif et fichiers de sauvegarde locaux | Configurer une limite de lecture seule ou consulter les enregistrements locaux ; les requêtes sont toujours envoyées aux points de terminaison n8n/gestionnaire configurés, et les fichiers locaux peuvent contenir des données de workflow ou des clés API. | `safe n8n mcp server`, `read-only n8n automation`, `audit log n8n ai integration` |
 | **[PERSONA-04] Constructeurs d’écosystèmes et intégrateurs d’outils** | Schémas d’outils MCP, manifestes, code source TypeScript et commandes de test/smoke | Intégrer les outils enregistrés et valider les modifications avec les commandes de test et smoke du dépôt ; la CI s’exécute actuellement sur Ubuntu. | `modelcontextprotocol n8n`, `glama n8n-manager-mcp`, `smithery n8n workflow` |
 
-### Requêtes de recherche à forte intention
-
-- `n8n mcp server claude code`
-- `ai assistant n8n workflow management`
-- `local-first n8n mcp stdio`
-- `safe n8n automated workflow mutation`
-- `n8n multi-server workflow sync mcp`
-- `n8n describe nodes offline catalog`
-- `n8n MCP stdio with configured server endpoints`
-- `modelcontextprotocol n8n typescript`
-
 ---
 
 <a id="sec-05"></a>
@@ -268,7 +254,7 @@ sequenceDiagram
 | **Entrées et chemins de sauvegarde** | Les champs numériques ont des limites explicites ; les segments de chemin sont assainis et les chemins réels/liens symboliques sont vérifiés lors des opérations de sauvegarde, de liste et de restauration. | Ces vérifications se limitent à ces entrées et opérations sur fichiers. Elles ne garantissent pas une protection contre tous les cas de traversée de chemin, de pollution de prototype ou de défaillance due à une charge utile malformée. |
 | **Historique facultatif du gestionnaire** | `n8n_manager_history` lit les données du gestionnaire configuré lorsque `N8N_MCP_MANAGER_URL` est défini et ne se replie pas sur une requête directe à n8n si le gestionnaire est inaccessible. | Cette option envoie une requête au point de terminaison configuré du gestionnaire. |
 | **Catalogue de nœuds hors ligne** | `n8n_describe_nodes` répertorie les types de nœuds courants et de brèves descriptions sans requête API. | Il ne fournit pas les schémas complets des nœuds ni leurs propriétés obligatoires. |
-| **Vérification et politique de sécurité** | GitHub Actions exécute les vérifications de build, de tests, de smoke et de paquet sur Ubuntu avec Node.js 20 et 22. `SECURITY.md` publie les engagements de réponse, de triage et de correction. | Cette configuration CI ne garantit pas la compatibilité multiplateforme. Les délais de sécurité sont des engagements de politique, pas un relevé des performances de réponse observées. |
+| **Vérification et politique de sécurité** | GitHub Actions exécute les vérifications de build, de tests, de smoke et de paquet sur Ubuntu avec Node.js 20 et 22. `SECURITY.md` publie les objectifs de réponse, de triage et de correction. | Cette configuration CI ne garantit pas la compatibilité multiplateforme. Les délais de sécurité sont des objectifs de politique, pas un relevé des performances de réponse observées. |
 
 ---
 
@@ -292,7 +278,7 @@ Ces identifiants regroupent des domaines d’implémentation ; ils ne constituen
 | `INV-PRIV-07` | Le serveur ne demande pas d’élévation de privilèges. | Le processus Node hérite des privilèges du processus qui le lance ; aucune réduction des privilèges ni application forcée de `RunAsInvoker` n’est implémentée. |
 | `INV-SEAM-08` | `n8n_manager_history` utilise l’intégration facultative `N8N_MCP_MANAGER_URL` et ne se replie pas sur une requête directe à n8n lorsque le gestionnaire est inaccessible. | Lorsqu’elle est activée, cette fonction envoie une requête au point de terminaison configuré du gestionnaire. |
 | `INV-NODE-09` | Le catalogue intégré décrit les types de nœuds courants par catégorie. | Il ne renvoie pas les schémas complets ni les propriétés obligatoires. |
-| `INV-SLA-10` | GitHub Actions exécute les vérifications de build, de tests, de smoke et de paquet sur Ubuntu avec Node.js 20 et 22. `SECURITY.md` publie les engagements de réponse, de triage et de correction. | Cette configuration CI ne garantit pas la compatibilité multiplateforme. Les délais de sécurité sont des engagements de politique, pas la preuve des performances réelles de réponse. |
+| `INV-SLA-10` | GitHub Actions exécute les vérifications de build, de tests, de smoke et de paquet sur Ubuntu avec Node.js 20 et 22. `SECURITY.md` publie les objectifs de réponse, de triage et de correction. | Cette configuration CI ne garantit pas la compatibilité multiplateforme. Les délais de sécurité sont des objectifs de politique, pas la preuve des performances réelles de réponse. |
 
 <a id="sec-07"></a>
 <a id="7-features"></a>
@@ -643,7 +629,7 @@ Les contributions sont les bienvenues ! Consultez [CONTRIBUTING.md](CONTRIBUTING
 - **Domaines d’implémentation (`INV-LOCAL-01` à `INV-SLA-10`)** : transport stdio, mode lecture seule, sauvegardes et journal d’audit configurables, validation et politique de sécurité publiée ; voir ci-dessus la portée et les limites documentées.
 - **Privilèges du processus :** le processus hérite des privilèges de son lanceur et ne demande pas d’élévation.
 - **Processus Plan D :** développement exclusivement sur les clones locaux canoniques et la branche GitHub `origin/main`.
-- **Politique de sécurité publiée :** les engagements de réponse, de triage et de correction figurent dans `SECURITY.md` ; les contacts pour la divulgation coordonnée incluent GitHub Private Vulnerability Reporting.
+- **Politique de sécurité publiée :** les objectifs de réponse, de triage et de correction figurent dans `SECURITY.md` ; les contacts pour la divulgation coordonnée incluent GitHub Private Vulnerability Reporting.
 
 ## Projets associés
 
@@ -787,10 +773,10 @@ Ce projet est un don gratuit de logiciel libre sous licence MIT. La responsabili
 
 ### Délais de réponse en matière de sécurité et signalement des vulnérabilités
 
-Comme indiqué dans [SECURITY.md](SECURITY.md), la politique de sécurité publiée prévoit les engagements suivants en matière de réponse, de triage et de correction :
-- **Engagement de réponse initiale :** la politique publiée prévoit une première réponse sous **48 heures** (`INV-SLA-10`).
-- **Engagement de triage :** la politique publiée prévoit l’évaluation de la vulnérabilité sous **5 jours ouvrés**.
-- **Engagement de correction :** la politique publiée prévoit une correction de sécurité coordonnée dans les **30 jours calendaires suivant la confirmation** d’une vulnérabilité signalée.
+Comme indiqué dans [SECURITY.md](SECURITY.md), la politique de sécurité publiée prévoit les objectifs suivants en matière de réponse, de triage et de correction :
+- **Objectif de réponse initiale :** la politique publiée prévoit une première réponse sous **48 heures** (`INV-SLA-10`).
+- **Objectif de triage :** la politique publiée prévoit l’évaluation de la vulnérabilité sous **5 jours ouvrés**.
+- **Objectif de correction :** la politique publiée prévoit une correction de sécurité coordonnée dans les **30 jours calendaires suivant la confirmation** d’une vulnérabilité signalée.
 - **GitHub Private Vulnerability Reporting / SECURITY.md:** no monitored mailbox; see `SECURITY.md` (GitHub Private Vulnerability Reporting, detail-free fallback).
 
-Il s’agit d’engagements de politique ; ce document ne rapporte pas de performances de réponse mesurées.
+Il s’agit d’objectifs de politique ; ce document ne rapporte pas de performances de réponse mesurées.
